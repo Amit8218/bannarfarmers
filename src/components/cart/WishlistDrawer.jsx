@@ -37,7 +37,7 @@ export default function WishlistDrawer() {
           <div className="flex items-center gap-2">
             <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
             <h3 className="font-serif text-lg tracking-wide text-noir-950 uppercase font-normal">
-              Saved Pieces ({wishlist.length})
+              Saved Items ({wishlist.length})
             </h3>
           </div>
           <button
@@ -60,7 +60,7 @@ export default function WishlistDrawer() {
                 Your wishlist is empty
               </h4>
               <p className="text-xs text-stone-500 font-light max-w-xs mb-6">
-                Tap the heart icon on any piece you love to curate your personal heirloom collection.
+                Tap the heart icon on any organic item you love to save it for your kitchen basket.
               </p>
               <button
                 type="button"
@@ -71,7 +71,7 @@ export default function WishlistDrawer() {
                 }}
                 className="bg-noir-950 text-sand-50 px-6 py-3 text-xs uppercase tracking-widest font-light hover:bg-gold-600 transition-colors"
               >
-                Browse Jewellery
+                Browse Fresh Produce
               </button>
             </div>
           ) : (
@@ -134,7 +134,7 @@ export default function WishlistDrawer() {
                       <button
                         type="button"
                         onClick={() => {
-                          addToRequestCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "One Size");
+                          addToRequestCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "1 kg");
                           toggleWishlist(item);
                         }}
                         className="bg-gold-500 hover:bg-gold-600 text-noir-950 px-3 py-1.5 text-[10px] uppercase tracking-wider transition-colors flex items-center gap-1 font-semibold"
@@ -146,7 +146,7 @@ export default function WishlistDrawer() {
                       <button
                         type="button"
                         onClick={() => {
-                          addToCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "One Size");
+                          addToCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "1 kg");
                           toggleWishlist(item);
                         }}
                         className="bg-noir-950 hover:bg-gold-600 text-sand-50 px-3 py-1.5 text-[10px] uppercase tracking-wider transition-colors flex items-center gap-1 font-light"
@@ -170,7 +170,7 @@ export default function WishlistDrawer() {
               type="button"
               onClick={() => {
                 wishlist.forEach((item) => {
-                  addToCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "One Size");
+                  addToCart(item, item.metals?.[0] || "", item.sizes ? item.sizes[0] : "1 kg");
                 });
                 setIsWishlistOpen(false);
               }}

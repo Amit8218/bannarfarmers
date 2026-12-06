@@ -222,7 +222,7 @@ export function seedProducts(db, clearExisting = false) {
       insert.run(
         String(p.id),
         String(p.name),
-        String(p.category || "necklaces"),
+        String(p.category || "vegetables"),
         Number(p.price || 0),
         Number(p.originalPrice || p.price || 0),
         Number(p.rating || 5.0),
@@ -233,8 +233,8 @@ export function seedProducts(db, clearExisting = false) {
         inStock,
         p.isFeatured === false ? 0 : 1,
         JSON.stringify(p.images || []),
-        JSON.stringify(p.metals || ["18K Gold Vermeil"]),
-        JSON.stringify(p.sizes || ["One Size"]),
+        JSON.stringify(p.metals || []),
+        JSON.stringify(p.sizes || ["1 kg"]),
         String(p.description || ""),
         JSON.stringify(p.details || []),
         idx,
@@ -256,20 +256,21 @@ function seedInitialData(db) {
   if (productCount === 0) {
     seedProducts(db, false);
   }
-  db.exec("UPDATE products SET category = 'necklaces' WHERE category = 'unisex';");
+  db.exec("UPDATE products SET category = 'vegetables' WHERE category = 'unisex';");
 
   // 1b. Ensure store branding settings row exists (and upgrade uncustomized legacy defaults)
-  const defaultBrand = "GIRL\nwith PEARL";
-  const defaultLogo = "/girl-with-pearl-logo.webp";
+  const defaultBrand = "BannarFarmers";
+  const defaultSubtitle = "FRESH ORGANIC PRODUCE";
+  const defaultLogo = "/bannar-logo.jpg";
   const settingsExists = db.prepare("SELECT id FROM store_settings WHERE id = 1").get();
   if (!settingsExists) {
     db.prepare(
-      "INSERT INTO store_settings (id, brand_name, brand_subtitle, logo_url, updated_at) VALUES (1, ?, '', ?, ?)"
-    ).run(defaultBrand, defaultLogo, now);
+      "INSERT INTO store_settings (id, brand_name, brand_subtitle, logo_url, updated_at) VALUES (1, ?, ?, ?, ?)"
+    ).run(defaultBrand, defaultSubtitle, defaultLogo, now);
   } else {
     db.prepare(
-      "UPDATE store_settings SET brand_name = ?, brand_subtitle = '', logo_url = ?, updated_at = ? WHERE id = 1 AND ((brand_name = 'AURA' AND brand_subtitle = 'ATELIER' AND logo_url = '') OR (brand_name = 'Girl With Pearl' AND brand_subtitle = '' AND logo_url = ?))"
-    ).run(defaultBrand, defaultLogo, now, defaultLogo);
+      "UPDATE store_settings SET brand_name = ?, brand_subtitle = ?, logo_url = ?, updated_at = ? WHERE id = 1 AND ((brand_name = 'AURA' AND brand_subtitle = 'ATELIER' AND logo_url = '') OR (brand_name = 'Girl With Pearl' AND brand_subtitle = '' AND logo_url = '/girl-with-pearl-logo.webp') OR (brand_name = ? AND logo_url = '/girl-with-pearl-logo.webp'))"
+    ).run(defaultBrand, defaultSubtitle, defaultLogo, now, "GIRL\nwith PEARL");
   }
 
   // 2. Ensure Super Admin exists & matches .env configuration
@@ -321,21 +322,21 @@ function seedInitialData(db) {
       INSERT INTO orders (id, user_id, customer_name, customer_email, customer_phone, shipping_address, subtotal, discount_amount, shipping_fee, total, payment_method, payment_id, payment_status, status, status_step, tracking_number, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?)
     `).run(
-      "AUR-89214",
+      "BF-89214",
       "usr_kiara_01",
       "Kiara Sharma",
       "kiara.sharma@example.com",
       "+91 98201 54321",
       "Flat 804, The Grandeur, Altamount Road, Mumbai 400026",
-      6280,
+      320,
       0,
-      0,
-      6280,
+      49,
+      369,
       "UPI (Google Pay)",
       "PAY_DEMO_89214",
       "Delivered",
       4,
-      "BLUEDART-98214-IN",
+      "BF-EXP-98214",
       "Oct 18, 2026"
     );
 
@@ -343,8 +344,8 @@ function seedInitialData(db) {
       INSERT INTO order_items (order_id, product_id, name, unit_price, metal, size, quantity, image)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `);
-    insItem.run("AUR-89214", "aura-solitaire-pendant", "The Celestia Solitaire Pendant", 3490, "18K Gold Vermeil", "16-18 Inch Adjustable", 1, "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop");
-    insItem.run("AUR-89214", "ridge-dome-hoops", "Aura Bold Dome Hoops", 2790, "18K Gold Vermeil", "18mm Medium", 1, "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop");
+    insItem.run("BF-89214", "organic-tomatoes", "Organic Vine Tomatoes", 40, "", "1kg", 2, "/farm/tomatoes.jpg");
+    insItem.run("BF-89214", "kachi-ghani-mustard-oil", "Kachi Ghani Cold-Pressed Mustard Oil", 240, "", "500ml Glass Bottle", 1, "/farm/mustard-oil.jpg");
 
     db.prepare(`
       INSERT INTO custom_requests (id, user_id, user_name, user_email, user_phone, shipping_address, full_amount, advance_paid, balance_due, payment_method, payment_id, status, status_step, estimated_ready, items_json, created_at)
@@ -356,24 +357,24 @@ function seedInitialData(db) {
       "kiara.sharma@example.com",
       "+91 98201 54321",
       "Flat 804, The Grandeur, Altamount Road, Mumbai 400026",
-      2990,
-      1495,
-      1495,
+      59,
+      30,
+      29,
       "Instant UPI (50% Deposit)",
       "PAY_ADV_782104",
       "Checking Product Availability",
       2,
-      "Nov 14, 2026",
+      "Tomorrow Morning Harvest",
       JSON.stringify([
         {
-          id: "signet-star-ring",
-          name: "North Star Engraved Signet",
-          price: 2990,
-          halfPrice: 1495,
-          metal: "18K Gold Vermeil",
-          size: "US 7",
+          id: "organic-green-spinach",
+          name: "Organic Green Spinach",
+          price: 59,
+          halfPrice: 30,
+          metal: "",
+          size: "250g Bunch",
           quantity: 1,
-          image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=900&auto=format&fit=crop",
+          image: "/farm/spinach.jpg",
         },
       ]),
       "Nov 02, 2026"

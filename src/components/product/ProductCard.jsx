@@ -20,7 +20,7 @@ export default function ProductCard({ product }) {
 
   const handleRequestProduct = (e) => {
     e?.stopPropagation();
-    addToRequestCart(product, selectedMetal, product.sizes ? product.sizes[0] : "One Size", 1);
+    addToRequestCart(product, selectedMetal, product.sizes ? product.sizes[0] : "1 kg", 1);
   };
 
   const handleQuickEdit = (e) => {
@@ -43,8 +43,7 @@ export default function ProductCard({ product }) {
           loading="lazy"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src =
-              "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop";
+            e.currentTarget.src = "/farm/mixed-veg.webp";
           }}
           className={`w-full h-full object-cover object-center transition-all duration-700 ease-out ${
             isHovered && product.images[1] ? "opacity-0 scale-105" : "opacity-100 scale-100"
@@ -74,7 +73,7 @@ export default function ProductCard({ product }) {
             title="Store Owner: Edit photos, price, stock & availability"
           >
             <Edit3 className="w-3 h-3 text-amber-700 group-hover:text-gold-400" />
-            <span>Edit Piece</span>
+            <span>Edit Item</span>
           </button>
         )}
 
@@ -131,7 +130,7 @@ export default function ProductCard({ product }) {
               type="button"
               onClick={handleRequestProduct}
               className="bg-gold-500 hover:bg-gold-600 text-noir-950 px-3 py-2.5 text-[10px] uppercase tracking-wider font-semibold transition-colors shadow-sm flex items-center gap-1"
-              title="Request Handcrafting (50% Advance Booking)"
+              title="Reserve Next Harvest (50% Advance Booking)"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Request (50%)</span>
@@ -139,7 +138,7 @@ export default function ProductCard({ product }) {
           ) : (
             <button
               type="button"
-              onClick={() => addToCart(product, selectedMetal, product.sizes ? product.sizes[0] : "One Size")}
+              onClick={() => addToCart(product, selectedMetal, product.sizes ? product.sizes[0] : "1 kg")}
               className="bg-noir-950 hover:bg-gold-600 text-sand-50 p-2.5 transition-colors shadow-sm flex items-center justify-center"
               title="Instant Add to Bag"
             >
@@ -230,7 +229,7 @@ export default function ProductCard({ product }) {
               </span>
             </div>
             <p className="text-[9px] text-stone-500 font-light italic">
-              Balance 50% payable upon final inspection before dispatch.
+              Balance 50% payable when fresh harvest is ready for dispatch.
             </p>
           </div>
         ) : (
@@ -255,7 +254,7 @@ export default function ProductCard({ product }) {
         {!isSoldOut && isLowStock && !isOwnerMode && (
           <span className="text-[10px] text-amber-700 font-light mt-1 flex items-center gap-1">
             <Clock className="w-3 h-3 text-amber-600" />
-            <span>Only {product.stockQuantity} piece{product.stockQuantity > 1 ? "s" : ""} left</span>
+            <span>Only {product.stockQuantity} pack{product.stockQuantity > 1 ? "s" : ""} left</span>
           </span>
         )}
 
@@ -287,7 +286,7 @@ export default function ProductCard({ product }) {
               className="w-full bg-gold-500 hover:bg-gold-600 text-noir-950 py-2 px-3 text-[10px] uppercase tracking-widest font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
             >
               <Sparkles className="w-3 h-3" />
-              <span>Request Piece (Pay 50%: ₹{halfDeposit})</span>
+              <span>Request Item (Pay 50%: ₹{halfDeposit})</span>
             </button>
           ) : (
             <button
@@ -296,7 +295,7 @@ export default function ProductCard({ product }) {
                 addToCart(
                   product,
                   selectedMetal,
-                  product.sizes ? product.sizes[0] : "One Size"
+                  product.sizes ? product.sizes[0] : "1 kg"
                 )
               }
               className="w-full bg-sand-200/80 hover:bg-noir-950 hover:text-sand-50 text-noir-900 py-2 px-3 text-[10px] uppercase tracking-widest font-medium transition-colors flex items-center justify-center gap-1.5"

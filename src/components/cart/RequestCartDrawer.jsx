@@ -44,8 +44,8 @@ export default function RequestCartDrawer() {
     msg += `Customer: ${currentUser?.name || "Guest Customer"}\n`;
     msg += `Email: ${currentUser?.email || "Not specified"}\n\n`;
     requestCart.forEach((item, idx) => {
-      msg += `${idx + 1}. *${item.name}* (Sold Out Piece)\n`;
-      msg += `   Metal: ${item.metal} | Size: ${item.size}\n`;
+      msg += `${idx + 1}. *${item.name}* (Sold Out Item)\n`;
+      msg += `   Pack: ${item.size}${item.metal ? ` (${item.metal})` : ""}\n`;
       msg += `   Qty: ${item.quantity} × Full Price: ₹${item.price.toLocaleString("en-IN")}\n`;
       msg += `   *50% Booking Deposit: ₹${(item.halfPrice * item.quantity).toLocaleString("en-IN")}*\n\n`;
     });
@@ -94,7 +94,7 @@ export default function RequestCartDrawer() {
               <span>50% Advance Booking Policy</span>
             </div>
             <p className="text-[11px] text-stone-700 font-light leading-relaxed">
-              These sold-out items are arranged on request. Pay only a <strong>50% advance booking deposit</strong> today to check product availability and reserve your piece. Remaining 50% is due once the item is ready for dispatch.
+              These seasonal organic items are arranged from our next harvest. Pay only a <strong>50% advance booking deposit</strong> today to reserve your pack. Remaining 50% is due once freshly harvested and ready for dispatch.
             </p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function RequestCartDrawer() {
                 No requested items yet
               </h4>
               <p className="text-xs text-stone-500 font-light max-w-xs mb-6">
-                Whenever a piece is sold out, tap "Request Piece" to check product availability with a 50% booking deposit.
+                Whenever an organic produce item is sold out, tap &quot;Request Item&quot; to reserve your pack from the next farm harvest with a 50% deposit.
               </p>
               <button
                 type="button"
@@ -193,7 +193,7 @@ export default function RequestCartDrawer() {
                     </div>
 
                     <span className="text-[10px] text-stone-400 font-light">
-                      Availability: 7-10 Days
+                      Next Harvest: 2-3 Days
                     </span>
                   </div>
                 </div>

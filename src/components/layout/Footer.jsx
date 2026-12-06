@@ -54,7 +54,7 @@ export default function Footer({ onOpenRingGuide }) {
               variant="footer"
             />
             <p className="text-xs text-sand-400 font-light leading-relaxed max-w-sm">
-              Consciously crafted fine jewellery designed for modern ritual. Architectural forms, recycled precious metals, and ethical craftsmanship without traditional luxury markups.
+              We are a family-run organic farm dedicated to growing the freshest produce without chemicals or pesticides. Bringing nature's best from our fields directly to your doorstep.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <a
@@ -72,7 +72,7 @@ export default function Footer({ onOpenRingGuide }) {
           {/* Customer Care */}
           <div className="md:col-span-3 space-y-3">
             <p className="text-[11px] uppercase tracking-widest text-gold-400 font-medium">
-              Client Care
+              Customer Care
             </p>
             <ul className="space-y-2 text-xs text-sand-300 font-light">
               <li>
@@ -81,17 +81,17 @@ export default function Footer({ onOpenRingGuide }) {
                   onClick={onOpenRingGuide}
                   className="hover:text-gold-300 transition-colors text-left"
                 >
-                  Ring Size & Sizer Guide
+                  Pack Size &amp; Weight Guide
                 </button>
               </li>
               <li>
                 <a href="#faq-section" className="hover:text-gold-300 transition-colors">
-                  Jewellery Care & Cleaning
+                  Organic Farming Practices
                 </a>
               </li>
               <li>
                 <a href="#faq-section" className="hover:text-gold-300 transition-colors">
-                  Shipping & Doorstep Delivery
+                  Fresh Doorstep Delivery
                 </a>
               </li>
               <li>
@@ -117,7 +117,7 @@ export default function Footer({ onOpenRingGuide }) {
               The {brandName} Journal
             </p>
             <p className="text-xs text-sand-400 font-light leading-relaxed">
-              Join our private circle for early access to limited seasonal runs and a 10% welcome privilege code.
+              Join our farm club for seasonal harvest alerts, fresh stock updates, and a 10% welcome discount code.
             </p>
             {subscribed ? (
               <div className="bg-white/5 border border-gold-400/30 p-3.5 text-xs text-gold-300 flex items-center gap-2">
@@ -144,7 +144,7 @@ export default function Footer({ onOpenRingGuide }) {
                   </button>
                 </div>
                 <p className="text-[10px] text-sand-500 font-light">
-                  No spam. Only quiet luxury releases & private sale invites.
+                  No spam. Only fresh farm harvests &amp; seasonal basket updates.
                 </p>
               </form>
             )}
@@ -153,7 +153,7 @@ export default function Footer({ onOpenRingGuide }) {
 
         {/* Copyright & Disclaimer */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-sand-500 font-light gap-4">
-          <p>© {new Date().getFullYear()} {fullBrand}. Handcrafted with precision.</p>
+          <p>© {new Date().getFullYear()} {fullBrand}. Fresh from our fields to your table.</p>
           <div className="flex items-center space-x-6">
             <span>Privacy Policy</span>
             <span>Terms of Service</span>

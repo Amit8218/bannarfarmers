@@ -509,7 +509,7 @@ export default function AccountModal() {
                               <textarea
                                 rows={2}
                                 required={!reviewTitle.trim()}
-                                placeholder="Write your review for this jewellery piece..."
+                                placeholder="Write your review for this product..."
                                 value={reviewComment}
                                 onChange={(e) => setReviewComment(e.target.value)}
                                 maxLength={1000}
@@ -1014,7 +1014,7 @@ export default function AccountModal() {
                     5% Member Cashback
                   </h5>
                   <p className="text-stone-500 text-[11px]">
-                    Earn 5 reward points for every ₹100 spent, redeemable on any heirloom drop.
+                    Earn 5 reward points for every ₹100 spent, redeemable on any farm order.
                   </p>
                 </div>
                 <div className="p-4 bg-white border border-sand-200">
@@ -1030,7 +1030,7 @@ export default function AccountModal() {
                     {brandName} Support
                   </h5>
                   <p className="text-stone-500 text-[11px]">
-                    Direct WhatsApp help for sizing, product availability, and order updates.
+                    Direct WhatsApp help for pack weights, availability, and order updates.
                   </p>
                 </div>
               </div>

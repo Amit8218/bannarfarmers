@@ -72,32 +72,32 @@ let catalog = PRODUCTS.map((p) => ({
 const initialCount = catalog.length;
 
 const newPiece = {
-  id: "aura-royal-nizam-emerald",
-  name: "The Royal Nizam Emerald Choker",
-  category: "necklaces",
-  price: 7490,
-  originalPrice: 9990,
+  id: "bf-organic-turmeric",
+  name: "Organic Lakadong Turmeric Powder",
+  category: "pantry",
+  price: 290,
+  originalPrice: 360,
   badge: "New Arrival",
-  stockQuantity: 8,
+  stockQuantity: 18,
   availabilityMode: "auto",
   images: [
-    "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
+    "/farm/harvest-crate.jpg",
   ],
-  metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-  sizes: ["16-18 Inch Adjustable"],
-  description: "An opulent heirloom choker celebrating royal craftsmanship.",
-  details: ["Core: Solid 925 Sterling Silver", "Plating: 2.5 Micron 18k Gold"],
+  metals: [],
+  sizes: ["250g", "500g"],
+  description: "High-curcumin organic turmeric harvested fresh from our chemical-free fields.",
+  details: ["Curcumin 7%+", "Zero artificial color or preservatives"],
   inStock: true,
 };
 
 catalog.unshift(newPiece);
 assert(catalog.length === initialCount + 1, "Catalog count increased from " + initialCount + " to " + catalog.length);
-assert(catalog[0].name === "The Royal Nizam Emerald Choker", "Newly added piece is at top of catalog");
-assert(catalog[0].price === 7490, "New piece price is correct (₹7,490)");
+assert(catalog[0].name === "Organic Lakadong Turmeric Powder", "Newly added piece is at top of catalog");
+assert(catalog[0].price === 290, "New piece price is correct (₹290)");
 
-catalog = catalog.filter((p) => p.id !== "aura-royal-nizam-emerald");
+catalog = catalog.filter((p) => p.id !== "bf-organic-turmeric");
 assert(catalog.length === initialCount, "Catalog count returned to " + initialCount + " after deletion");
-assert(!catalog.some((p) => p.id === "aura-royal-nizam-emerald"), "Deleted piece is no longer in catalog");
+assert(!catalog.some((p) => p.id === "bf-organic-turmeric"), "Deleted piece is no longer in catalog");
 
 // -------------------------------------------------------------
 // Test 3: Price & Specs Updates

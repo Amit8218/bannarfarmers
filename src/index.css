@@ -14,20 +14,20 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar for subtle luxury feel */
+  /* Custom scrollbar for fresh organic feel */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #FAF8F5;
+    background: #F8FBF5;
   }
   ::-webkit-scrollbar-thumb {
-    background: #DFD4C4;
+    background: #BDD3AE;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #C7B7A1;
+    background: #8CB07C;
   }
 }
 
@@ -48,9 +48,9 @@
     height: 100dvh;
   }
 
-  /* Luxury subtle glassmorphism */
+  /* Organic glassmorphism */
   .glass-header {
-    background: rgba(250, 248, 245, 0.88);
+    background: rgba(248, 251, 245, 0.90);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -69,13 +69,13 @@
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #A77F1B 0%, #D4AF37 50%, #C59B27 100%);
+  background: linear-gradient(135deg, #2D5A27 0%, #B88405 55%, #E6B422 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-shimmer-bg {
-  background: linear-gradient(90deg, #FAF8F5 0%, #F5E8C7 50%, #FAF8F5 100%);
+  background: linear-gradient(90deg, #F8FBF5 0%, #FEF5C8 50%, #F8FBF5 100%);
   background-size: 200% 100%;
   animation: shimmer 3s infinite linear;
 }

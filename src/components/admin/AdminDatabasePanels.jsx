@@ -239,7 +239,7 @@ export function DashboardOverviewPanel({
           <div className="divide-y divide-sand-100 flex-1">
             {lowOrOutProducts.length === 0 ? (
               <div className="p-6 text-center text-xs text-stone-500 font-light">
-                All jewellery pieces are well-stocked!
+                All organic produce items are well-stocked!
               </div>
             ) : (
               lowOrOutProducts.map((p) => (
@@ -540,7 +540,7 @@ export function OrdersManagementPanel({ orders, onUpdateOrderStatus, showToast }
                     <div>
                       <p className="font-medium text-noir-950 text-[11px]">{item.name}</p>
                       <p className="text-[10px] text-stone-500">
-                        {item.metal} • {item.size} • Qty {item.quantity} × ₹{(item.price || 0).toLocaleString("en-IN")}
+                        {[item.metal, item.size, `Qty ${item.quantity} × ₹${(item.price || 0).toLocaleString("en-IN")}`].filter(Boolean).join(" • ")}
                       </p>
                     </div>
                   </div>
@@ -711,7 +711,7 @@ export function BespokeRequestsPanel({
                     <div>
                       <p className="font-medium text-noir-950 text-[11px]">{it.name}</p>
                       <p className="text-[10px] text-stone-500">
-                        {it.metal} • {it.size} • Qty {it.quantity}
+                        {[it.metal, it.size, `Qty ${it.quantity}`].filter(Boolean).join(" • ")}
                       </p>
                     </div>
                   </div>
@@ -1255,7 +1255,7 @@ export function BrandSettingsPanel({ storeSettings, onSaveSettings, showToast })
               maxLength={120}
               value={brandName}
               onChange={(e) => setBrandName(e.target.value)}
-              placeholder={"GIRL\nwith PEARL"}
+              placeholder={"BannarFarmers"}
               className="w-full bg-sand-50 border border-sand-200 px-3.5 py-2 font-serif text-base tracking-[0.12em] leading-[1.2] text-noir-950 whitespace-pre focus:outline-none focus:border-gold-500 resize-y"
             />
             <p className="text-[11px] text-stone-500 font-light mt-1">
@@ -1272,7 +1272,7 @@ export function BrandSettingsPanel({ storeSettings, onSaveSettings, showToast })
               maxLength={120}
               value={brandSubtitle}
               onChange={(e) => setBrandSubtitle(e.target.value)}
-              placeholder="e.g. Fine Jewellery or EST. 2026 (leave blank for none)"
+              placeholder="e.g. FRESH ORGANIC PRODUCE (leave blank for none)"
               className="w-full bg-sand-50 border border-sand-200 px-3.5 py-2 text-sm text-noir-950 font-light focus:outline-none focus:border-gold-500"
             />
             <p className="text-[11px] text-stone-500 font-light mt-1">
@@ -1350,7 +1350,7 @@ export function BrandSettingsPanel({ storeSettings, onSaveSettings, showToast })
               <span>WhatsApp Orders &amp; Store Contact Details</span>
             </h4>
             <p className="text-[11px] text-stone-500 font-light mt-0.5">
-              Customer jab WhatsApp par order, ring size ya support message bhejega toh isi number aur naam par aayega.
+              Customer jab WhatsApp par order, pack weight ya support message bhejega toh isi number aur naam par aayega.
             </p>
           </div>
 
@@ -1408,7 +1408,7 @@ export function BrandSettingsPanel({ storeSettings, onSaveSettings, showToast })
             className="text-xs text-stone-500 hover:text-noir-950 underline flex items-center gap-1 font-light"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>Reset to Default (GIRL / with PEARL)</span>
+            <span>Reset to Default (BannarFarmers)</span>
           </button>
 
           <button

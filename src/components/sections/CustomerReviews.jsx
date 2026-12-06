@@ -16,7 +16,7 @@ export default function CustomerReviews() {
         <div id="faq-section" className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <span className="text-[10px] uppercase tracking-widest text-gold-600 font-medium block">
-              Transparency
+              Farm Transparency
             </span>
             <h3 className="font-serif text-xl sm:text-2xl text-noir-950 font-normal">
               Frequently Asked Questions

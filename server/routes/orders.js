@@ -13,12 +13,12 @@ import { sanitizeText, sanitizeCartQuantity, isValidEmail } from "../../src/util
 
 const router = express.Router();
 
-const FREE_SHIPPING_THRESHOLD = 2499;
-const STANDARD_SHIPPING_FEE = 199;
+const FREE_SHIPPING_THRESHOLD = 499;
+const STANDARD_SHIPPING_FEE = 49;
 const PROMO_RATES = {
   WELCOME10: 0.1,
-  INSTA10: 0.1,
-  AURA10: 0.1,
+  FARM10: 0.1,
+  BANNAR10: 0.1,
   VIP20: 0.2,
 };
 
@@ -46,7 +46,7 @@ function calculateOrderTotals(db, items, promoCode = "") {
     }
     const product = rowToProduct(row);
     const metal = sanitizeText(String(rawItem?.metal || product.metals?.[0] || ""), 80);
-    const size = sanitizeText(String(rawItem?.size || product.sizes[0] || "One Size"), 60);
+    const size = sanitizeText(String(rawItem?.size || product.sizes[0] || "1 kg"), 60);
 
     subtotal += product.price * quantity;
     normalizedItems.push({
@@ -285,7 +285,7 @@ router.post("/orders", checkoutLimiter, (req, res) => {
     }
   }
 
-  const orderId = `AUR-${generateDigits(6)}`;
+  const orderId = `BF-${generateDigits(6)}`;
   const finalPaymentId = isCod
     ? `COD-${generateDigits(6)}`
     : sanitizeText(String(paymentId || `PAY-${generateDigits(8)}`), 60);
@@ -495,7 +495,7 @@ router.post("/requests", requireAuth, checkoutLimiter, (req, res) => {
         id, user_id, user_name, user_email, user_phone, shipping_address,
         full_amount, advance_paid, balance_due, payment_method, payment_id,
         status, status_step, estimated_ready, items_json, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Checking Product Availability', 2, '10-14 Business Days', ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Checking Product Availability', 2, '2-3 Days (Next Harvest)', ?, ?)
     `).run(
       reqId,
       req.user.id,
@@ -534,7 +534,7 @@ router.post("/requests", requireAuth, checkoutLimiter, (req, res) => {
       paymentId: finalPaymentId,
       status: "Checking Product Availability",
       statusStep: 2,
-      estimatedReady: "10-14 Business Days",
+      estimatedReady: "2-3 Days (Next Harvest)",
       items: storedItems,
     },
   });

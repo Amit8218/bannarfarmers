@@ -56,7 +56,7 @@ export default function QuickViewModal() {
       setActiveImageIndex(0);
       setSelectedMetal(quickViewProduct.metals?.[0] || "");
       setSelectedSize(
-        quickViewProduct.sizes ? quickViewProduct.sizes[0] : "One Size"
+        quickViewProduct.sizes ? quickViewProduct.sizes[0] : "1 kg"
       );
       setQuantity(1);
       setIsReviewsOpen(false);
@@ -99,17 +99,15 @@ export default function QuickViewModal() {
     const customerLine = currentUser?.name ? `\nCustomer: ${currentUser.name}` : "";
     const text =
       isSoldOut
-        ? `Hello ${recipientName}! I'd like to place a Bespoke Made-to-Order Request:\n` +
+        ? `Hello ${recipientName}! I'd like to request this out-of-stock produce item:\n` +
           `Product: ${quickViewProduct.name} (Sold Out)\n` +
-          (selectedMetal ? `Finish: ${selectedMetal}\n` : "") +
-          `Size: ${selectedSize}\n` +
+          `Pack Size: ${selectedSize}\n` +
           `Full Retail: ₹${quickViewProduct.price}\n` +
           `50% Advance Booking Deposit: ₹${halfPrice * quantity}\n` +
           `Quantity: ${quantity}${customerLine}`
         : `Hello ${recipientName}! I'd like to order:\n` +
           `Product: ${quickViewProduct.name}\n` +
-          (selectedMetal ? `Finish: ${selectedMetal}\n` : "") +
-          `Size: ${selectedSize}\n` +
+          `Pack Size: ${selectedSize}\n` +
           `Price: ₹${quickViewProduct.price}\n` +
           `Quantity: ${quantity}${customerLine}`;
     return buildWhatsAppUrl(storeSettings, text);
@@ -267,8 +265,8 @@ export default function QuickViewModal() {
                   <span className={`w-1.5 h-1.5 rounded-full ${isSoldOut ? "bg-rose-600" : "bg-emerald-600"}`} />
                   <span>
                     {isSoldOut
-                      ? "Sold Out • Made-to-Order on Request"
-                      : `In Stock (${quickViewProduct.stockQuantity ?? 10} Units Ready)`}
+                      ? "Out of Stock • Reserve Next Harvest"
+                      : `In Stock (${quickViewProduct.stockQuantity ?? 10} Packs Ready)`}
                   </span>
                 </span>
                 {quickViewProduct.availabilityMode && quickViewProduct.availabilityMode !== "auto" && (
@@ -295,7 +293,7 @@ export default function QuickViewModal() {
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-600 font-light leading-relaxed pt-1">
-                    This piece is currently sold out in ready stock. You can request this item by paying a <strong>50% advance booking deposit</strong> today to check availability and reserve it. Remaining 50% balance is payable once it is ready to dispatch.
+                    This item is currently sold out from today&apos;s batch. Pay a <strong>50% advance booking deposit</strong> to reserve it from our next fresh farm harvest. Remaining 50% balance is payable once packed for dispatch.
                   </p>
                 </div>
               ) : (
@@ -351,7 +349,7 @@ export default function QuickViewModal() {
                 <div className="mt-4">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-[11px] uppercase tracking-widest text-noir-900 font-medium">
-                      Select Size: <span className="font-normal text-stone-600">{selectedSize}</span>
+                      Select Pack Size: <span className="font-normal text-stone-600">{selectedSize}</span>
                     </label>
                     <button
                       type="button"
@@ -359,7 +357,7 @@ export default function QuickViewModal() {
                       className="text-[11px] text-gold-600 hover:text-gold-700 flex items-center gap-1 font-light"
                     >
                       <Ruler className="w-3 h-3" />
-                      <span>Size Guide</span>
+                      <span>Weight Guide</span>
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -409,12 +407,12 @@ export default function QuickViewModal() {
                 {isSoldOut ? (
                   <span className="text-[11px] text-gold-700 flex items-center gap-1 font-medium ml-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse" />
-                    Made to Order (7-10 Days)
+                    Next Harvest Booking (2-3 Days)
                   </span>
                 ) : (
                   <span className="text-[11px] text-emerald-800 flex items-center gap-1 font-light ml-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    In Stock — Dispatches Tomorrow
+                    Fresh Stock — Dispatches Same/Next Day
                   </span>
                 )}
               </div>
@@ -433,7 +431,7 @@ export default function QuickViewModal() {
                     className="flex-1 bg-gold-500 hover:bg-gold-600 text-noir-950 py-3.5 px-4 text-xs uppercase tracking-widest font-semibold transition-colors shadow-md flex items-center justify-center gap-2"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>Request Piece (Pay 50% Deposit: ₹{(halfPrice * quantity).toLocaleString("en-IN")})</span>
+                    <span>Reserve Next Harvest (50% Deposit: ₹{(halfPrice * quantity).toLocaleString("en-IN")})</span>
                   </button>
                 ) : (
                   <button
@@ -479,7 +477,7 @@ export default function QuickViewModal() {
               {Array.isArray(quickViewProduct.details) && quickViewProduct.details.length > 0 && (
                 <div className="pt-4 mt-2 border-t border-sand-200">
                   <p className="text-[10px] uppercase tracking-widest text-sand-400 font-medium mb-2">
-                    {brandName} Specifications
+                    {brandName} Farm Details
                   </p>
                   <ul className="space-y-1 text-xs text-stone-600 font-light">
                     {quickViewProduct.details.map((detail, i) => (

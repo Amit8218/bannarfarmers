@@ -378,7 +378,7 @@ export default function RequestCheckoutModal() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-500 font-light">Estimated Availability:</span>
-                  <span className="font-medium text-gold-800">7–10 Business Days</span>
+                  <span className="font-medium text-gold-800">2–3 Days (Next Harvest)</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-sand-200">
                   <span className="text-stone-500 font-light">Customer Name:</span>

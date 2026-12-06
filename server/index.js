@@ -117,7 +117,7 @@ export function startServer(port = PORT) {
   const { app } = createApp();
   return app.listen(port, () => {
     console.log(
-      `✦ AURA Atelier Server running at http://localhost:${port} (${IS_PROD ? "production" : "development"})`
+      `✦ BannarFarmers Store Server running at http://localhost:${port} (${IS_PROD ? "production" : "development"})`
     );
   });
 }

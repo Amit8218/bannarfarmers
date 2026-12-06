@@ -8,28 +8,28 @@ export default {
     extend: {
       colors: {
         sand: {
-          50: '#FAF8F5',
-          100: '#F5F1EB',
-          200: '#EFEAE1',
-          300: '#DFD4C4',
-          400: '#C7B7A1',
+          50: '#F8FBF5', // Soft Meadow Cream
+          100: '#EEF5E8', // Light Herb Sage
+          200: '#DAE7D0', // Crisp Sage Border
+          300: '#BDD3AE',
+          400: '#6B8863', // Muted Moss Olive Text
         },
         gold: {
-          100: '#FBF5E6',
-          200: '#F4E7C4',
-          300: '#E7D095',
-          400: '#D4AF37', // Signature Metallic Gold
-          500: '#BF9B2D',
-          600: '#9E7E1E',
+          100: '#FEF9DC', // Soft Harvest Butter
+          200: '#FCEEA6',
+          300: '#F4D348', // Bright Sunflower Yellow
+          400: '#E6B422', // Signature Harvest Yellow
+          500: '#D19B0D',
+          600: '#9E7204', // Warm Turmeric Ochre
         },
         noir: {
-          800: '#1A1A1A',
-          900: '#111111',
-          950: '#0A0A0A',
+          800: '#2D5A27', // Primary Organic Green
+          900: '#21471D', // Deep Leaf Green
+          950: '#153212', // Rich Harvest Evergreen
         },
         emerald: {
-          900: '#0F2C24',
-          950: '#081C16',
+          900: '#1B4318',
+          950: '#0F2B0D',
         }
       },
       fontFamily: {

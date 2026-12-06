@@ -12,13 +12,12 @@ import {
 
 const router = express.Router();
 
-const ALLOWED_CATEGORIES = ["necklaces", "rings", "earrings", "bracelets"];
+const ALLOWED_CATEGORIES = ["vegetables", "greens", "grains", "pantry"];
 const ALLOWED_MODES = ["auto", "force_in_stock", "force_sold_out"];
-const FALLBACK_IMG =
-  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop";
+const FALLBACK_IMG = "/farm/mixed-veg.webp";
 
 function isAllowedProductImage(url) {
-  if (typeof url === "string" && /^\/uploads\/[a-zA-Z0-9._-]+$/.test(url.trim())) {
+  if (typeof url === "string" && /^\/(uploads|farm)\/[a-zA-Z0-9._-]+$/.test(url.trim())) {
     return true;
   }
   return isValidImageUrl(url);
@@ -48,8 +47,8 @@ router.post("/products", requireAdmin, (req, res) => {
     return res.status(400).json({ success: false, error: "Product name is required." });
   }
 
-  const id = sanitizeText(String(body.id || generateId("aura")), 80);
-  const category = ALLOWED_CATEGORIES.includes(body.category) ? body.category : "necklaces";
+  const id = sanitizeText(String(body.id || generateId("farm")), 80);
+  const category = ALLOWED_CATEGORIES.includes(body.category) ? body.category : "vegetables";
   const price = sanitizePrice(body.price);
   const originalPrice = sanitizePrice(body.originalPrice || price);
   const badge = sanitizeText(String(body.badge || ""), 60);
@@ -211,7 +210,7 @@ router.post("/products/:id/duplicate", requireAdmin, (req, res) => {
     return res.status(404).json({ success: false, error: "Product not found." });
   }
 
-  const clonedId = generateId("aura");
+  const clonedId = generateId("farm");
   const clonedStock = Math.max(1, existing.stock_quantity || 5);
   const inStock = computeProductAvailability({
     stockQuantity: clonedStock,

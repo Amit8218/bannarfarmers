@@ -7,18 +7,18 @@ import { resolveStoreBrand, buildWhatsAppUrl } from "../../utils/security";
 const ANNOUNCEMENTS = [
   {
     icon: Truck,
-    text: "Complimentary Express Courier on orders above ₹2,499",
+    text: "Complimentary Farm Delivery on orders above ₹499",
     code: "CODE: WELCOME10 for 10% OFF"
   },
   {
     icon: ShieldCheck,
-    text: "Quality Checked Packaging & Pan-India Insured Shipping",
-    code: "Crafted with Care"
+    text: "100% Organic & Chemical-Free Daily Harvests",
+    code: "Farm to Table"
   },
   {
     icon: Sparkles,
-    text: "New Drop: Signature Luxury Collection is now live",
-    code: "Shop New In"
+    text: "Fresh Morning Harvest Basket is now available",
+    code: "Shop Fresh"
   }
 ];
 
@@ -45,7 +45,7 @@ export default function AnnouncementBar() {
           <span>{fullBrand}</span>
           <span className="text-white/30">•</span>
           <span className="text-[10px] tracking-widest uppercase font-sans font-light text-sand-300">
-            Fine Minimalist Jewellery
+            Fresh Organic Produce
           </span>
         </div>
 
@@ -63,7 +63,7 @@ export default function AnnouncementBar() {
           <a
             href={buildWhatsAppUrl(
               storeSettings,
-              `Hello ${recipientName}, I'm inquiring about a jewellery piece` +
+              `Hello ${recipientName}, I'd like to inquire about organic produce availability` +
                 (currentUser?.name ? `\nCustomer: ${currentUser.name}` : "")
             )}
             target="_blank"

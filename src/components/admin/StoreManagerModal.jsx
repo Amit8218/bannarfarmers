@@ -52,10 +52,10 @@ import {
 
 const CATEGORIES = [
   { id: "all", label: "All Categories" },
-  { id: "necklaces", label: "Necklaces" },
-  { id: "rings", label: "Rings" },
-  { id: "earrings", label: "Earrings" },
-  { id: "bracelets", label: "Bracelets" },
+  { id: "vegetables", label: "Vegetables" },
+  { id: "greens", label: "Leafy Greens" },
+  { id: "grains", label: "Grains & Atta" },
+  { id: "pantry", label: "Oils & Honey" },
 ];
 
 // Buffered stock input commits on blur/Enter to avoid racing PATCH calls while typing
@@ -361,7 +361,7 @@ export default function StoreManagerModal() {
       "Stock Quantity",
       "In Stock",
       "Availability Mode",
-      "Metal",
+      "Pack Options",
       "Sold Count",
     ];
     const rows = adminFilteredProducts.map((p) => [
@@ -373,10 +373,10 @@ export default function StoreManagerModal() {
       p.stockQuantity,
       p.inStock ? "Yes" : "No",
       p.availabilityMode || "auto",
-      p.metal || "",
+      (p.sizes || []).join(", "),
       p.soldCount || 0,
     ]);
-    downloadCsv("aura-inventory-database.csv", headers, rows);
+    downloadCsv("bannarfarmers-inventory-database.csv", headers, rows);
     showToast(`Exported ${adminFilteredProducts.length} product record(s) to CSV.`);
   };
 
@@ -705,7 +705,7 @@ export default function StoreManagerModal() {
             <Search className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
             <input
               type="text"
-              placeholder="Filter by piece name, category, metal, badge, ID..."
+              placeholder="Filter by product name, category, badge, ID..."
               value={adminSearch}
               onChange={(e) => setAdminSearch(e.target.value)}
               className="w-full bg-white border border-sand-200 pl-9 pr-8 py-2 text-xs text-noir-950 font-light focus:outline-none focus:border-gold-500 shadow-sm"
@@ -816,7 +816,7 @@ export default function StoreManagerModal() {
         <div className="p-4 sm:p-7">
           {adminFilteredProducts.length === 0 ? (
             <div className="py-16 text-center bg-white border border-sand-200">
-              <p className="font-serif text-lg text-stone-600">No jewellery pieces match your criteria.</p>
+              <p className="font-serif text-lg text-stone-600">No farm products match your criteria.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -1344,7 +1344,7 @@ export default function StoreManagerModal() {
                 type="button"
                 onClick={() => setShowResetConfirm(true)}
                 className="text-stone-500 hover:text-rose-700 underline font-light flex items-center gap-1"
-                title="Restore default jewellery catalog"
+                title="Restore default farm food catalog"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Reset to Default Catalog</span>

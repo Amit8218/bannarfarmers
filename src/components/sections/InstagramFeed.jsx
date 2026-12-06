@@ -10,7 +10,7 @@ export default function InstagramFeed() {
   const { setQuickViewProduct } = useCart();
   const { products, storeSettings } = useProducts();
   const { brandName } = resolveStoreBrand(storeSettings);
-  const socialSlug = brandName.toLowerCase().replace(/[^a-z0-9]+/g, "") || "girlwithpearl";
+  const socialSlug = brandName.toLowerCase().replace(/[^a-z0-9]+/g, "") || "bannarfarmers";
   const socialHandle = `@${socialSlug}`;
 
   const handlePostClick = (productId) => {
@@ -27,7 +27,7 @@ export default function InstagramFeed() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
             <span className="text-[10px] uppercase tracking-widest text-gold-600 font-medium block mb-1">
-              Social Editorial
+              Farm to Kitchen Community
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-noir-950 font-light">
               As Seen On Instagram

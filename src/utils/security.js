@@ -1,5 +1,5 @@
 /**
- * Security & Input Sanitization Utilities for AURA ATELIER
+ * Security & Input Sanitization Utilities for BannarFarmers
  * Defends against XSS, injection, malicious SVG/data URLs, and state tampering.
  */
 
@@ -171,9 +171,9 @@ export function formatInlineBrandText(input, fallback = "") {
 }
 
 export const DEFAULT_STORE_SETTINGS = {
-  brandName: "GIRL\nwith PEARL",
-  brandSubtitle: "",
-  logoUrl: "/girl-with-pearl-logo.webp",
+  brandName: "BannarFarmers",
+  brandSubtitle: "FRESH ORGANIC PRODUCE",
+  logoUrl: "/bannar-logo.jpg",
   whatsappNumber: "",
   contactName: "",
 };
@@ -268,8 +268,8 @@ export function isValidImageUrl(url) {
   // Reject control characters
   if (/[\x00-\x1F\x7F]/.test(trimmed)) return false;
 
-  // Allow server-hosted raster uploads (/uploads/<uuid>.<ext>)
-  if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
+  // Allow server-hosted raster uploads (/uploads/...) and bundled local farm assets (/farm/...)
+  if (/^\/(uploads|farm)\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
     return true;
   }
 

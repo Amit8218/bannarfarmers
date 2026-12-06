@@ -1,305 +1,207 @@
 export const PRODUCTS = [
   {
-    id: "aura-solitaire-pendant",
-    name: "The Celestia Solitaire Pendant",
-    category: "necklaces",
-    price: 3490,
-    originalPrice: 4290,
+    id: "organic-tomatoes",
+    name: "Organic Vine Tomatoes",
+    category: "vegetables",
+    price: 40,
+    originalPrice: 55,
     rating: 4.9,
-    reviewsCount: 142,
+    reviewsCount: 128,
     badge: "Bestseller",
+    stockQuantity: 100,
     images: [
-      "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop"
+      "/farm/tomatoes.jpg",
+      "/farm/mixed-veg.webp"
     ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["16-18 Inch Adjustable"],
-    description: "Suspended like a single star in the midnight sky. Features a brilliant conflict-free lab stone hand-prong set in our signature architectural basket. Designed for daily layering or solitary brilliance.",
+    metals: [],
+    sizes: ["500g", "1kg", "2kg"],
+    description: "Sun-ripened heirloom tomatoes handpicked daily at our family farm. Naturally sweet, juicy, and grown with zero synthetic fertilizers or pesticides.",
     details: [
-      "Core: Solid 925 Recycled Sterling Silver",
-      "Plating: 2.5 Micron 18k Thick Gold Vermeil (5x thicker than regular flash plating)",
-      "Stone: 1.0 Carat Brilliant Cushion Simulated Moissanite",
-      "Chain: Delicate 1.2mm diamond-cut cable chain with 2-inch extender",
-      "Hypoallergenic, Nickel-free & Tarnish Resistant"
+      "Harvested fresh within 12 hours of dispatch",
+      "100% Chemical-free and naturally vine-ripened",
+      "Rich in natural lycopene and farm freshness",
+      "Packed in breathable eco-friendly paper crates"
     ],
     inStock: true,
     isFeatured: true
   },
   {
-    id: "ridge-dome-hoops",
-    name: "Aura Bold Dome Hoops",
-    category: "earrings",
-    price: 2790,
-    originalPrice: 3490,
+    id: "whole-wheat-atta",
+    name: "Stone-Ground Whole Wheat",
+    category: "grains",
+    price: 60,
+    originalPrice: 78,
+    rating: 4.9,
+    reviewsCount: 164,
+    badge: "Bestseller",
+    stockQuantity: 200,
+    images: [
+      "/farm/wheat.jpg",
+      "/farm/harvest-crate.jpg"
+    ],
+    metals: [],
+    sizes: ["1kg", "5kg", "10kg"],
+    description: "Traditional cool stone-milled whole wheat harvested from our organic fields. Preserves natural bran fiber and sweet roasted aroma for soft chapatis all day.",
+    details: [
+      "Slow chakki-milled in small weekly batches",
+      "Unbleached whole grain with natural wheat germ",
+      "Zero preservatives or anti-caking additives",
+      "Direct harvest from Bannar family farms"
+    ],
+    inStock: true,
+    isFeatured: true
+  },
+  {
+    id: "mixed-vegetables-box",
+    name: "Fresh Seasonal Vegetables Basket",
+    category: "vegetables",
+    price: 200,
+    originalPrice: 260,
     rating: 4.8,
-    reviewsCount: 98,
+    reviewsCount: 92,
     badge: "Trending",
+    stockQuantity: 18,
     images: [
-      "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop"
+      "/farm/mixed-veg.webp",
+      "/farm/harvest-crate.jpg"
     ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["18mm Medium", "24mm Statement"],
-    description: "Sculptural perfection. Hollow-cast to ensure all-day featherweight comfort without sacrificing dramatic silhouette. The definitive everyday French-girl hoop.",
+    metals: [],
+    sizes: ["1kg Basket", "2.5kg Family Box"],
+    description: "Chef-curated daily farm harvest featuring crisp seasonal peppers, tender carrots, cauliflower florets, and field-fresh greens picked every morning.",
     details: [
-      "Weight: Only 4.2g per hoop (ultra lightweight hollow design)",
-      "Latch: Secure click-lock closure tested for 5,000+ clicks",
-      "Finish: Hand-polished mirror glow",
-      "Comes with bespoke micro-suede travel pouch"
+      "Curated mix of 6 to 8 peak-season farm vegetables",
+      "Washed in clean filtered borewell water before packing",
+      "Naturally sweet flavor without cold-storage wax",
+      "Ideal weekly basket for home kitchens"
     ],
     inStock: true,
     isFeatured: true
   },
   {
-    id: "eternity-baguette-ring",
-    name: "L'Éternité Baguette Band",
-    category: "rings",
-    price: 3890,
-    originalPrice: 4890,
+    id: "organic-green-spinach",
+    name: "Organic Green Spinach",
+    category: "greens",
+    price: 59,
+    originalPrice: 79,
+    rating: 4.9,
+    reviewsCount: 74,
+    badge: "Sold Out",
+    stockQuantity: 0,
+    images: [
+      "/farm/spinach.jpg",
+      "/farm/fresh-herbs.jpg"
+    ],
+    metals: [],
+    sizes: ["250g Bunch", "500g Family Pack"],
+    description: "Tender, iron-rich baby palak leaves bursting with morning dew crunch. Reserve your bunch for our next dawn harvest with a 50% advance booking deposit.",
+    details: [
+      "Cut at sunrise for crisp stems and sweet leaves",
+      "Grown in mineral-rich natural compost beds",
+      "Triple-sorted to remove wilted outer leaves",
+      "Reserve next batch via 50% Request Item deposit"
+    ],
+    inStock: false,
+    isFeatured: false
+  },
+  {
+    id: "kachi-ghani-mustard-oil",
+    name: "Kachi Ghani Cold-Pressed Mustard Oil",
+    category: "pantry",
+    price: 240,
+    originalPrice: 295,
     rating: 5.0,
-    reviewsCount: 84,
-    badge: "Limited Edition",
-    images: [
-      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver", "Rose Gold Vermeil"],
-    sizes: ["US 5", "US 6", "US 7", "US 8", "US 9"],
-    description: "Art Deco precision meets modern minimalism. Channel-set baguette crystals reflect light with crisp, geometric flashes. Stunning stacked or as a contemporary wedding band.",
-    details: [
-      "Stones: Precision hand-cut AAAAA grade cubic zirconia baguettes",
-      "Band Width: 3.2mm low profile comfort fit",
-      "Setting: Channel-set edges preventing snagging on fine knitwear",
-      "Certified stamped 925 purity"
-    ],
-    inStock: true,
-    isFeatured: true
-  },
-  {
-    id: "herringbone-chain",
-    name: "Venetian Liquid Herringbone Chain",
-    category: "necklaces",
-    price: 3190,
-    originalPrice: 3990,
-    rating: 4.9,
-    reviewsCount: 167,
+    reviewsCount: 118,
     badge: "Bestseller",
+    stockQuantity: 24,
     images: [
-      "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop"
+      "/farm/mustard-oil.jpg"
     ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["16 Inch", "18 Inch"],
-    description: "Drapes like liquid metal over the collarbone. Tightly interlocked woven links yield a fluid, gleaming ribbon effect that catches golden hour sunlight like nothing else.",
+    metals: [],
+    sizes: ["500ml Glass Bottle", "1 Litre Bottle"],
+    description: "Wood-pressed from heirloom yellow mustard seeds harvested on our fields. Bold pungent aroma and natural antioxidants preserved through single-press extraction.",
     details: [
-      "Width: 4.0mm silk-smooth flat profile",
-      "Clasp: Reinforced custom lobster clasp with brand hallmark",
-      "Anti-kink precision jointing",
-      "Water & sweat resistant coating"
+      "Cold wood-pressed below 40C to keep natural nutrition",
+      "Single-origin non-blended pure yellow sarson",
+      "Unrefined and free from chemical solvents",
+      "High smoke point for Indian tempering and tadka"
     ],
     inStock: true,
     isFeatured: true
   },
   {
-    id: "baroque-pearl-pendant",
-    name: "Lumière Organic Baroque Pearl Drop",
-    category: "necklaces",
-    price: 3590,
-    originalPrice: 4400,
+    id: "raw-wildflower-honey",
+    name: "Raw Wildflower Farm Honey",
+    category: "pantry",
+    price: 349,
+    originalPrice: 440,
     rating: 4.9,
-    reviewsCount: 63,
+    reviewsCount: 68,
     badge: "New Arrival",
+    stockQuantity: 28,
     images: [
-      "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop"
+      "/farm/wild-honey.jpg"
     ],
-    metals: ["18K Gold Vermeil"],
-    sizes: ["18 Inch"],
-    description: "Each genuine freshwater baroque pearl is one-of-a-kind, celebrating raw organic asymmetry. Embellished with an organic melted-gold bail for effortless Riviera chic.",
+    metals: [],
+    sizes: ["250g Glass Jar", "500g Glass Jar"],
+    description: "Unheated golden multiflora honey collected ethically from mustard and wild chamomile meadows framing our organic vegetable plots.",
     details: [
-      "Pearl: 100% genuine cultured freshwater baroque pearl (12-14mm)",
-      "Uniqueness: No two pearls are identical in shape or lustre",
-      "Chain: Paperclip link chain with modular clasp",
-      "Harvested through sustainable pearl aquaculture"
-    ],
-    inStock: false,
-    badge: "Sold Out",
-    isFeatured: false
-  },
-  {
-    id: "tennis-bracelet-minimal",
-    name: "The Riviera Pavé Tennis Bracelet",
-    category: "bracelets",
-    price: 4490,
-    originalPrice: 5690,
-    rating: 5.0,
-    reviewsCount: 112,
-    badge: "Bestseller",
-    images: [
-      "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["6.5 Inch (Small)", "7.0 Inch (Medium)", "7.5 Inch (Large)"],
-    description: "The timeless icon reimagined for everyday subtlety. Individually prong-set brilliant cut stones that flex smoothly around the wrist with a discreet double-safety box clasp.",
-    details: [
-      "Stone Size: 2.5mm round brilliant simulated diamonds",
-      "Clasp: Dual-latch concealed safety box mechanism",
-      "Articulated links for snag-free movement",
-      "Includes Certificate of Authenticity"
+      "100% pure unpasteurized raw honey with natural pollen",
+      "Zero added sugar, corn syrup, or thermal filtration",
+      "Rich golden viscosity packed in reusable glass jars",
+      "Small-batch seasonal apiary harvest"
     ],
     inStock: true,
     isFeatured: true
   },
   {
-    id: "signet-star-ring",
-    name: "North Star Engraved Signet",
-    category: "rings",
-    price: 2990,
-    originalPrice: 3690,
-    rating: 4.7,
-    reviewsCount: 54,
-    badge: "Trending",
-    images: [
-      "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["US 6", "US 7", "US 8", "US 9", "US 10"],
-    description: "An heirloom amulet symbolizing guidance and intuition. A soft oval face engraved with a celestial eight-point star centered with a sparkling bezel-set stone.",
-    details: [
-      "Face Dimensions: 12mm x 9mm tapered comfort band",
-      "Finish: Satin brushed face with high-polish bevels",
-      "Weight: Solid weighted feel (approx. 5.6g)",
-      "Unisex fit suitable for pinky or index finger"
-    ],
-    inStock: false,
-    badge: "Sold Out",
-    isFeatured: false
-  },
-  {
-    id: "chunky-sculptural-cuff",
-    name: "Arc Minimalist Bold Wrist Cuff",
-    category: "bracelets",
-    price: 3690,
-    originalPrice: 4500,
+    id: "aged-basmati-rice",
+    name: "Aged Organic Basmati Rice",
+    category: "grains",
+    price: 160,
+    originalPrice: 210,
     rating: 4.8,
-    reviewsCount: 46,
-    badge: "Sold Out",
-    images: [
-      "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["Adjustable One-Size"],
-    description: "Clean brutalist architecture for the wrist. Gently malleable to achieve a custom tailored fit. Looks spectacular worn solo over a neutral cashmere sweater cuff.",
-    details: [
-      "Band Width: 14mm graduating to 8mm ends",
-      "Customizable: Can be gently squeezed or expanded",
-      "Smooth rounded interior edges to protect wrists",
-      "Anti-fingerprint nano ceramic protective sealant"
-    ],
-    inStock: false,
-    isFeatured: false
-  },
-  {
-    id: "pave-huggies-trio",
-    name: "Petite Pavé Huggie Hoops",
-    category: "earrings",
-    price: 2190,
-    originalPrice: 2800,
-    rating: 4.9,
-    reviewsCount: 210,
-    badge: "Restocked",
-    images: [
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver", "Rose Gold Vermeil"],
-    sizes: ["10mm Inner Diameter"],
-    description: "The second-skin huggie you never have to take off. Micro-pavé set stones wrap around the earlobe with subtle sparkle that transitions from gym to gala seamlessly.",
-    details: [
-      "Diameter: 10mm inner, 13mm outer",
-      "Sleep-friendly: Flush snap closure with zero post poke",
-      "Sold as a pair",
-      "Dermatologically approved for sensitive skin"
-    ],
-    inStock: true,
-    isFeatured: false
-  },
-  {
-    id: "mens-cuban-chain",
-    name: "Roma Flat Curb Chain",
-    category: "necklaces",
-    price: 3990,
-    originalPrice: 4990,
-    rating: 4.9,
-    reviewsCount: 77,
-    badge: "Trending",
-    images: [
-      "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop"
-    ],
-    metals: ["925 Sterling Silver", "18K Gold Vermeil", "Matte Obsidian Black"],
-    sizes: ["20 Inch", "22 Inch", "24 Inch"],
-    description: "Substantial, confident, and unapologetically refined. Diamond-cut beveled edges catch light from every angle. Built with heavy solid links that lay flat and never twist.",
-    details: [
-      "Width: 5.5mm beveled curb link",
-      "Weight: ~22.5 grams solid core",
-      "Clasp: High-tensile spring-loaded custom bar clasp",
-      "Waterproof & gym-proof 365 days a year"
-    ],
-    inStock: true,
-    isFeatured: true
-  },
-  {
-    id: "twisted-rope-stacker",
-    name: "The Twisted Rope Stacking Band",
-    category: "rings",
-    price: 1890,
-    originalPrice: 2490,
-    rating: 4.8,
-    reviewsCount: 129,
+    reviewsCount: 89,
     badge: "Essential",
+    stockQuantity: 45,
     images: [
-      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=900&auto=format&fit=crop"
+      "/farm/basmati-rice.jpg"
     ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver", "Rose Gold Vermeil"],
-    sizes: ["US 5", "US 6", "US 7", "US 8"],
-    description: "A delicate spiral motif inspired by maritime knots. Engineered to stack effortlessly between solitaire rings or worn as a triplet on multiple knuckles.",
+    metals: [],
+    sizes: ["1kg", "5kg"],
+    description: "Naturally aged extra-long slender grains cultivated in Himalayan-fed soil. Cooks fluffy, non-sticky, and aromatic for everyday pulao and biryanis.",
     details: [
-      "Band Width: 1.8mm dainty profile",
-      "Solid cast twist design (not hollow)",
-      "Smooth mirror interior for buttery slide-on feel"
+      "Aged 18 months naturally for extra length on cooking",
+      "Grown without chemical ripening agents or polish",
+      "Naturally low glycemic heritage grain",
+      "Moisture-sealed food-grade cotton pouch"
     ],
     inStock: true,
     isFeatured: false
   },
   {
-    id: "paperclip-toggle-necklace",
-    name: "Aura Modular Toggle Link Chain",
-    category: "necklaces",
-    price: 3690,
-    originalPrice: 4600,
-    rating: 4.9,
-    reviewsCount: 88,
-    badge: "Stylist Pick",
+    id: "fresh-coriander-mint-trio",
+    name: "Fresh Coriander & Mint Bundle",
+    category: "greens",
+    price: 49,
+    originalPrice: 65,
+    rating: 4.8,
+    reviewsCount: 51,
+    badge: "Sold Out",
+    stockQuantity: 0,
     images: [
-      "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=900&auto=format&fit=crop"
+      "/farm/fresh-herbs.jpg",
+      "/farm/spinach.jpg"
     ],
-    metals: ["18K Gold Vermeil", "925 Sterling Silver"],
-    sizes: ["18 Inch"],
-    description: "Elongated rectangular paperclip links finished with a front-facing architectural T-bar toggle. Can be worn with the toggle at the chest as a focal point or backwards for clean symmetry.",
+    metals: [],
+    sizes: ["250g Bundle", "500g Bundle"],
+    description: "Fragrant native desi dhaniya and cooling garden pudina harvested on demand. Book ahead for tomorrow morning's cutting via 50% Request Item.",
     details: [
-      "Link Size: 12mm x 4mm elongated modern links",
-      "Closure: Heavy front toggle bar with secure ring lock",
-      "Can attach any Aura charms or pendants",
-      "100% Recycled Precious Metals"
+      "Intense essential oil aroma from native seeds",
+      "Hand-tied with natural jute twine with roots intact",
+      "Zero pesticide spray or chemical dips",
+      "Pre-book tomorrow's fresh cutting at 50% deposit"
     ],
-    inStock: true,
+    inStock: false,
     isFeatured: false
   }
 ];
@@ -307,115 +209,118 @@ export const PRODUCTS = [
 export const CATEGORIES = [
   {
     id: "all",
-    label: "All Collections",
-    count: 12,
-    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600&auto=format&fit=crop"
+    label: "All Produce",
+    count: 8,
+    image: "/farm/harvest-crate.jpg"
   },
   {
-    id: "necklaces",
-    label: "Necklaces & Pendants",
-    count: 5,
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop"
-  },
-  {
-    id: "rings",
-    label: "Rings & Bands",
-    count: 3,
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop"
-  },
-  {
-    id: "earrings",
-    label: "Earrings & Huggies",
+    id: "vegetables",
+    label: "Fresh Vegetables",
     count: 2,
-    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop"
+    image: "/farm/tomatoes.jpg"
   },
   {
-    id: "bracelets",
-    label: "Bracelets & Cuffs",
+    id: "greens",
+    label: "Leafy Greens",
     count: 2,
-    image: "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=600&auto=format&fit=crop"
+    image: "/farm/spinach.jpg"
+  },
+  {
+    id: "grains",
+    label: "Grains & Atta",
+    count: 2,
+    image: "/farm/wheat.jpg"
+  },
+  {
+    id: "pantry",
+    label: "Oils & Honey",
+    count: 2,
+    image: "/farm/mustard-oil.jpg"
   }
 ];
 
 export const INSTAGRAM_POSTS = [
   {
     id: "ig-1",
-    handle: "@ananya.atelier",
-    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600&auto=format&fit=crop",
-    caption: "The morning light hitting my Celestia pendant just right ✨ #AuraAtelier",
-    productId: "aura-solitaire-pendant",
-    productName: "The Celestia Solitaire Pendant",
-    price: 3490
+    handle: "@bannarfarmers",
+    image: "/farm/harvest-crate.jpg",
+    caption: "Morning fields to kitchen tables. Today's fresh vegetable crates ready for dispatch.",
+    productId: "mixed-vegetables-box",
+    productName: "Fresh Seasonal Vegetables Basket",
+    price: 200
   },
   {
     id: "ig-2",
-    handle: "@meera.style",
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop",
-    caption: "Stack of dreams. The baguette band hasn't left my hand all week 💍",
-    productId: "eternity-baguette-ring",
-    productName: "L'Éternité Baguette Band",
-    price: 3890
+    handle: "@ananya.kitchen",
+    image: "/farm/mustard-oil.jpg",
+    caption: "Nothing beats authentic cold-pressed mustard oil straight from yellow sarson fields.",
+    productId: "kachi-ghani-mustard-oil",
+    productName: "Kachi Ghani Cold-Pressed Mustard Oil",
+    price: 240
   },
   {
     id: "ig-3",
-    handle: "@ria_lifestyle",
-    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop",
-    caption: "Quiet luxury in the details. These dome hoops are impossibly light 🤍",
-    productId: "ridge-dome-hoops",
-    productName: "Aura Bold Dome Hoops",
-    price: 2790
+    handle: "@rohan_wellness",
+    image: "/farm/wild-honey.jpg",
+    caption: "Golden raw farm honey in morning warm water. Pure farm goodness without additives.",
+    productId: "raw-wildflower-honey",
+    productName: "Raw Wildflower Farm Honey",
+    price: 349
   },
   {
     id: "ig-4",
-    handle: "@kabir.s",
-    image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=600&auto=format&fit=crop",
-    caption: "Clean lines and heavy silver. Daily uniform sorted.",
-    productId: "mens-cuban-chain",
-    productName: "Roma Flat Curb Chain",
-    price: 3990
+    handle: "@meera.homecook",
+    image: "/farm/wheat.jpg",
+    caption: "Softest rotis all evening thanks to fresh stone-ground organic whole wheat.",
+    productId: "whole-wheat-atta",
+    productName: "Stone-Ground Whole Wheat",
+    price: 60
   }
 ];
 
 export const REVIEWS = [
   {
     id: "rev-1",
-    author: "Tara Sen",
-    city: "Mumbai",
+    author: "Ritu Verma",
+    city: "Jaipur",
     rating: 5,
     date: "2 days ago",
-    title: "Found through Instagram and absolutely blown away!",
-    comment: "I clicked their Instagram ad skeptical of the quality at this price point, but the 18k vermeil on the Celestia pendant is immaculate. The weight is substantial and it sparkles like real diamonds in natural light. Packaging was like unboxing a high luxury French house.",
+    title: "Tastes like real home-grown tomatoes again!",
+    comment: "The vine tomatoes and spinach smelled like morning rain the moment we opened the box. No plastic wax taste and delivered super fresh right on time.",
     verified: true,
-    product: "The Celestia Solitaire Pendant"
+    product: "Organic Vine Tomatoes"
   },
   {
     id: "rev-2",
-    author: "Zoya Merchant",
-    city: "New Delhi",
+    author: "Sandeep Kulkarni",
+    city: "Pune",
     rating: 5,
-    date: "1 week ago",
-    title: "Zero irritation on sensitive ears!",
-    comment: "Most fashion jewellery irritates my ears within 20 minutes. I have worn these Bold Dome Hoops for 5 consecutive days through workouts and sleep with zero green skin or reaction. Ordering the tennis bracelet next!",
+    date: "5 days ago",
+    title: "Best cold-pressed mustard oil and whole wheat atta",
+    comment: "Ordered both the Kachi Ghani mustard oil and 5kg Whole Wheat. The aroma during tadka is unmatched and the rotis stay soft until night.",
     verified: true,
-    product: "Aura Bold Dome Hoops"
+    product: "Kachi Ghani Cold-Pressed Mustard Oil"
   },
   {
     id: "rev-3",
-    author: "Devika Rao",
-    city: "Bangalore",
+    author: "Kavita Nair",
+    city: "Bengaluru",
     rating: 5,
-    date: "2 weeks ago",
-    title: "Seamless checkout on Instagram browser",
-    comment: "Purchased directly from an IG story swipe up. Ordered on WhatsApp with one click and received doorstep delivery in 48 hours. Beautiful aesthetic, definitely a keeper brand.",
+    date: "1 week ago",
+    title: "Love the 50% Request Item option for fresh spinach",
+    comment: "When fresh palak went out of stock, we reserved the next morning harvest with 50% advance booking. Clean WhatsApp updates and super easy checkout.",
     verified: true,
-    product: "The Riviera Pavé Tennis Bracelet"
+    product: "Organic Green Spinach"
   }
 ];
 
 export const FAQS = [
   {
-    q: "What is your shipping timeline & return policy?",
-    a: "We offer complimentary express courier shipping across India on orders above ₹2,499. Orders ship within 24-48 hours with door-to-door tracking. To maintain the quality and experience we don't encourage item return."
+    q: "How fresh is BannarFarmers produce and what is your delivery timeline?",
+    a: "We are a family-run organic farm harvesting produce daily without synthetic chemicals or pesticides. Orders above ₹499 qualify for free doorstep delivery, and in-stock baskets ship within 24 hours."
+  },
+  {
+    q: "How does Request Item (50% Deposit) work for sold-out greens?",
+    a: "Seasonal leafy greens like Organic Spinach are harvested in limited morning batches. Paying a 50% advance booking deposit reserves your share from the very next farm harvest, with the remaining 50% payable upon harvest readiness before dispatch."
   }
 ];
-

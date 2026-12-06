@@ -17,7 +17,7 @@ function isAllowedLogoUrl(url) {
   if (trimmed === DEFAULT_STORE_SETTINGS.logoUrl) {
     return true;
   }
-  if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
+  if (/^\/(uploads|farm)\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
     return true;
   }
   return isValidImageUrl(url);

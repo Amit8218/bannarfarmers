@@ -504,10 +504,10 @@ export default function CheckoutModal() {
                   Thank You, {formData.name || "Valued Customer"}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl text-noir-950 font-normal">
-                  Your Heirloom Is Being Handcrafted
+                  Your Harvest Order Is Confirmed
                 </h3>
                 <p className="text-xs text-stone-500 font-light mt-2 max-w-md mx-auto">
-                  Order reference <strong className="font-mono text-noir-900">{orderId}</strong> has been logged into your account and our workshop.
+                  Order reference <strong className="font-mono text-noir-900">{orderId}</strong> has been logged into your account and our farm dispatch team.
                 </p>
               </div>
 
@@ -525,7 +525,7 @@ export default function CheckoutModal() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-500 font-light">Estimated Delivery:</span>
-                  <span className="font-medium text-emerald-800">3–4 Business Days</span>
+                  <span className="font-medium text-emerald-800">Next-Morning Farm Delivery</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-sand-200 text-sm font-serif">
                   <span>Total Amount:</span>

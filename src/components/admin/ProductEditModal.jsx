@@ -28,43 +28,47 @@ import {
 import { apiPost } from "../../utils/api";
 
 const CATEGORY_OPTIONS = [
-  { id: "necklaces", label: "Necklaces & Pendants" },
-  { id: "rings", label: "Rings & Bands" },
-  { id: "earrings", label: "Earrings & Huggies" },
-  { id: "bracelets", label: "Bracelets & Cuffs" },
+  { id: "vegetables", label: "Fresh Vegetables" },
+  { id: "greens", label: "Leafy Greens & Herbs" },
+  { id: "grains", label: "Grains & Atta" },
+  { id: "pantry", label: "Oils & Honey" },
 ];
 
 const BADGE_OPTIONS = [
   "None",
   "Bestseller",
   "Trending",
-  "Limited Edition",
+  "Farm Fresh",
   "New Arrival",
   "Restocked",
-  "Handcrafted",
-  "Signature Exclusive",
+  "Organic Certified",
+  "Harvest Special",
 ];
 
 const SAMPLE_PHOTO_PRESETS = [
   {
-    name: "Solitaire Pendant",
-    url: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop",
+    name: "Vine Tomatoes",
+    url: "/farm/tomatoes.jpg",
   },
   {
-    name: "Diamond Band",
-    url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop",
+    name: "Whole Wheat Atta",
+    url: "/farm/wheat.jpg",
   },
   {
-    name: "Bold Dome Hoops",
-    url: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop",
+    name: "Mixed Vegetables",
+    url: "/farm/mixed-veg.webp",
   },
   {
-    name: "Venetian Chain",
-    url: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=900&auto=format&fit=crop",
+    name: "Fresh Spinach",
+    url: "/farm/spinach.jpg",
   },
   {
-    name: "Cuff Bangle",
-    url: "https://images.unsplash.com/photo-1618522755367-bcbb050438b6?q=80&w=900&auto=format&fit=crop",
+    name: "Mustard Oil",
+    url: "/farm/mustard-oil.jpg",
+  },
+  {
+    name: "Wildflower Honey",
+    url: "/farm/wild-honey.jpg",
   },
 ];
 
@@ -87,15 +91,15 @@ export default function ProductEditModal() {
   // Form State
   const [formData, setFormData] = useState({
     name: "",
-    category: "necklaces",
-    price: 2990,
-    originalPrice: 3890,
+    category: "vegetables",
+    price: 120,
+    originalPrice: 150,
     badge: "New Arrival",
-    stockQuantity: 10,
+    stockQuantity: 25,
     availabilityMode: "auto", // 'auto' | 'force_in_stock' | 'force_sold_out'
     images: [],
     metals: [],
-    sizes: ["One Size"],
+    sizes: ["500g", "1kg"],
     description: "",
     details: [],
   });
@@ -110,7 +114,7 @@ export default function ProductEditModal() {
     if (editingProduct && !isCreatingNew) {
       setFormData({
         name: editingProduct.name || "",
-        category: editingProduct.category || "necklaces",
+        category: editingProduct.category || "vegetables",
         price: editingProduct.price || 0,
         originalPrice: editingProduct.originalPrice || editingProduct.price || 0,
         badge: editingProduct.badge || "None",
@@ -118,24 +122,24 @@ export default function ProductEditModal() {
         availabilityMode: editingProduct.availabilityMode || "auto",
         images: Array.isArray(editingProduct.images) ? [...editingProduct.images] : [],
         metals: Array.isArray(editingProduct.metals) ? [...editingProduct.metals] : [],
-        sizes: Array.isArray(editingProduct.sizes) ? [...editingProduct.sizes] : ["One Size"],
+        sizes: Array.isArray(editingProduct.sizes) ? [...editingProduct.sizes] : ["1 kg"],
         description: editingProduct.description || "",
         details: Array.isArray(editingProduct.details) ? [...editingProduct.details] : [],
       });
       setShowDeleteConfirm(false);
     } else if (isCreatingNew) {
-      // Clean state for fresh creation (no prefilled photo or metal finish)
+      // Clean state for fresh creation
       setFormData({
         name: "",
-        category: "necklaces",
-        price: 2990,
-        originalPrice: 3890,
+        category: "vegetables",
+        price: 120,
+        originalPrice: 150,
         badge: "New Arrival",
-        stockQuantity: 10,
+        stockQuantity: 25,
         availabilityMode: "auto",
         images: [],
         metals: [],
-        sizes: ["One Size"],
+        sizes: ["500g", "1kg"],
         description: "",
         details: [],
       });
@@ -237,7 +241,7 @@ export default function ProductEditModal() {
       ...prev,
       images: [...prev.images, url],
     }));
-    showToast("Preset atelier photo added.");
+    showToast("Preset farm photo added.");
   };
 
   // Add Size
@@ -346,10 +350,10 @@ export default function ProductEditModal() {
         {/* Header */}
         <div className="shrink-0 px-4 sm:px-5 py-3.5 sm:py-4 bg-sand-100 border-b border-sand-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            {(storeSettings?.logoUrl ?? "/girl-with-pearl-logo.webp") ? (
+            {(storeSettings?.logoUrl ?? "/bannar-logo.jpg") ? (
               <img
-                src={storeSettings?.logoUrl ?? "/girl-with-pearl-logo.webp"}
-                alt={(storeSettings?.brandName || "Girl With Pearl").replace(/\s+/g, " ").trim()}
+                src={storeSettings?.logoUrl ?? "/bannar-logo.jpg"}
+                alt={(storeSettings?.brandName || "BannarFarmers").replace(/\s+/g, " ").trim()}
                 className="w-9 h-9 rounded-xl object-contain bg-white shadow-sm ring-1 ring-noir-950/15 shrink-0"
               />
             ) : (
@@ -359,12 +363,12 @@ export default function ProductEditModal() {
             )}
             <div>
               <h3 className="font-serif text-lg sm:text-xl text-noir-950 font-normal">
-                {isEditing ? `Edit Piece: ${formData.name || "Jewellery"}` : "Add New Jewellery Piece"}
+                {isEditing ? `Edit Product: ${formData.name || "Produce"}` : "Add New Food Product"}
               </h3>
               <p className="text-[11px] text-stone-500 font-light">
                 {isEditing
                   ? "Update photos, prices, inventory count, and sold-out rules"
-                  : "Create and publish a new luxury piece directly to your live store"}
+                  : "Create and publish a new organic produce item directly to your live store"}
               </p>
             </div>
           </div>
@@ -386,14 +390,14 @@ export default function ProductEditModal() {
                 {/* Product Name */}
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-noir-900 font-medium mb-1.5">
-                    Jewellery Piece Name <span className="text-rose-500">*</span>
+                    Product Name <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. The Celestia Solitaire Pendant"
+                    placeholder="e.g. Organic Vine Tomatoes"
                     className="w-full bg-white border border-sand-200 px-3.5 py-2.5 text-sm text-noir-950 font-light focus:outline-none focus:border-gold-500 shadow-sm"
                   />
                 </div>
@@ -773,7 +777,7 @@ export default function ProductEditModal() {
               {/* Quick Preset Photos (Convenience for testing) */}
               <div className="pt-2 border-t border-sand-100">
                 <span className="text-[10px] uppercase tracking-wider text-stone-400 block mb-1.5">
-                  Or pick from curated studio presets:
+                  Or pick from curated farm presets:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {SAMPLE_PHOTO_PRESETS.map((preset, idx) => (
@@ -794,7 +798,7 @@ export default function ProductEditModal() {
             {/* Sizing Options */}
             <div className="p-4 bg-white border border-sand-200 space-y-2.5">
               <label className="block text-xs uppercase tracking-wider text-noir-900 font-medium">
-                Available Sizes / Dimensions
+                Available Pack Sizes / Weights
               </label>
               <div className="flex flex-wrap gap-1.5">
                 {formData.sizes.map((size) => (
@@ -817,7 +821,7 @@ export default function ProductEditModal() {
               <div className="flex gap-2 pt-2">
                 <input
                   type="text"
-                  placeholder="e.g. US 9, 16 Inch, Small..."
+                  placeholder="e.g. 500g, 1kg, 5kg..."
                   value={newCustomSize}
                   onChange={(e) => setNewCustomSize(e.target.value)}
                   className="flex-1 bg-sand-50 border border-sand-200 px-2.5 py-1 text-xs text-noir-900 font-light"
@@ -832,16 +836,16 @@ export default function ProductEditModal() {
               </div>
             </div>
 
-            {/* Editorial Brand Description */}
+            {/* Product Description */}
             <div className="p-4 bg-white border border-sand-200">
               <label className="block text-xs uppercase tracking-wider text-noir-900 font-medium mb-1.5">
-                Editorial Brand Description
+                Product Description
               </label>
               <textarea
                 rows={3}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="Describe the aesthetic, inspiration, and drape of this piece..."
+                placeholder="Describe freshness, harvest origin, and taste..."
                 className="w-full bg-sand-50 border border-sand-200 p-3 text-xs text-noir-950 font-light focus:outline-none focus:border-gold-500"
               />
             </div>

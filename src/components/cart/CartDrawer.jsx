@@ -47,7 +47,7 @@ export default function CartDrawer() {
     message += `───────────────────\n`;
     cart.forEach((item, index) => {
       message += `${index + 1}. *${item.name}*\n`;
-      message += `   Metal: ${item.metal} | Size: ${item.size}\n`;
+      message += `   Pack: ${item.size}${item.metal ? ` (${item.metal})` : ""}\n`;
       message += `   Qty: ${item.quantity} × ₹${item.price.toLocaleString("en-IN")} = ₹${(
         item.price * item.quantity
       ).toLocaleString("en-IN")}\n\n`;
@@ -129,11 +129,11 @@ export default function CartDrawer() {
                 <Truck className="w-3.5 h-3.5 text-gold-500" />
                 {isFreeShipping ? (
                   <span className="text-emerald-800 font-medium">
-                    Complimentary Express Shipping Unlocked!
+                    Free Farm Doorstep Delivery Unlocked!
                   </span>
                 ) : (
                   <span>
-                    Add <strong>₹{amountNeededForFreeShipping.toLocaleString("en-IN")}</strong> more for Free Shipping
+                    Add <strong>₹{amountNeededForFreeShipping.toLocaleString("en-IN")}</strong> more for Free Delivery
                   </span>
                 )}
               </span>
@@ -163,7 +163,7 @@ export default function CartDrawer() {
                 Your bag is currently empty
               </h4>
               <p className="text-xs text-stone-500 font-light max-w-xs mb-6">
-                Explore our fine jewellery collections crafted in 18k gold vermeil and solid sterling silver.
+                Explore fresh farm-grown organic vegetables, grains, cold-pressed oil, and wildflower honey.
               </p>
               <button
                 type="button"
@@ -174,7 +174,7 @@ export default function CartDrawer() {
                 }}
                 className="bg-noir-950 text-sand-50 px-6 py-3 text-xs uppercase tracking-widest font-light hover:bg-gold-600 transition-colors"
               >
-                Discover Collections
+                Shop Fresh Produce
               </button>
             </div>
           ) : (

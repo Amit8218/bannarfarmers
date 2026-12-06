@@ -9,7 +9,7 @@ export { computeProductAvailability };
 
 const ProductContext = createContext();
 
-const OWNER_MODE_KEY = "aura_store_owner_mode";
+const OWNER_MODE_KEY = "bf_store_owner_mode";
 
 export function ProductProvider({ children }) {
   const {
@@ -53,7 +53,7 @@ export function ProductProvider({ children }) {
     return null;
   }, []);
 
-  const SETTINGS_CACHE_KEY = "gwp_store_settings_v3";
+  const SETTINGS_CACHE_KEY = "bf_store_settings_v1";
   const [storeSettings, setStoreSettings] = useState(() => {
     try {
       const cached = localStorage.getItem(SETTINGS_CACHE_KEY);
@@ -102,7 +102,7 @@ export function ProductProvider({ children }) {
     const cleanSub = formatInlineBrandText(storeSettings.brandSubtitle);
     const fullBrand = [cleanName, cleanSub].filter(Boolean).join(" ");
     if (typeof document !== "undefined" && fullBrand) {
-      document.title = `${fullBrand} | Fine Minimalist Jewellery & Conscious Luxury`;
+      document.title = `${fullBrand} | Fresh Organic Produce & Farm Store`;
     }
   }, [storeSettings.brandName, storeSettings.brandSubtitle]);
 

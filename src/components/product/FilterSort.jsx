@@ -48,7 +48,7 @@ export default function FilterSort({
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sand-200/60 text-xs">
         <div className="flex items-center gap-2.5 text-sand-400 font-light">
           <span>
-            <strong className="font-medium text-noir-900">{totalItems}</strong> pieces
+            <strong className="font-medium text-noir-900">{totalItems}</strong> items
           </span>
           {hasActiveFilters && (
             <button

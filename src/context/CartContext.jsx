@@ -9,10 +9,9 @@ import {
 
 const CartContext = createContext();
 
-export const FREE_SHIPPING_THRESHOLD = 2499;
+export const FREE_SHIPPING_THRESHOLD = 499;
 
-const FALLBACK_IMG =
-  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop";
+const FALLBACK_IMG = "/farm/mixed-veg.webp";
 
 function sanitizeStoredCartItems(items) {
   if (!Array.isArray(items)) return [];
@@ -23,13 +22,13 @@ function sanitizeStoredCartItems(items) {
       id: sanitizeText(String(item.id), 80),
       cartItemId: sanitizeText(String(item.cartItemId || item.id), 120),
       requestItemId: sanitizeText(String(item.requestItemId || item.id), 120),
-      name: sanitizeText(String(item.name || "Jewellery Piece"), 160),
+      name: sanitizeText(String(item.name || "Organic Produce"), 160),
       price: sanitizePrice(item.price),
       halfPrice: item.halfPrice !== undefined ? sanitizePrice(item.halfPrice) : Math.round(sanitizePrice(item.price) / 2),
       originalPrice: sanitizePrice(item.originalPrice || item.price),
       image: isValidImageUrl(item.image) ? item.image : FALLBACK_IMG,
       metal: sanitizeText(String(item.metal || ""), 80),
-      size: sanitizeText(String(item.size || "One Size"), 60),
+      size: sanitizeText(String(item.size || "1 kg"), 60),
       quantity: sanitizeCartQuantity(item.quantity),
     }));
 }
@@ -38,7 +37,7 @@ export function CartProvider({ children }) {
   // LocalStorage initialization for Cart & Wishlist (with strict sanitization)
   const [cart, setCart] = useState(() => {
     try {
-      const saved = localStorage.getItem("aura_cart");
+      const saved = localStorage.getItem("bf_cart");
       return saved ? sanitizeStoredCartItems(JSON.parse(saved)) : [];
     } catch {
       return [];
@@ -47,7 +46,7 @@ export function CartProvider({ children }) {
 
   const [wishlist, setWishlist] = useState(() => {
     try {
-      const saved = localStorage.getItem("aura_wishlist");
+      const saved = localStorage.getItem("bf_wishlist");
       const parsed = saved ? JSON.parse(saved) : [];
       return Array.isArray(parsed)
         ? parsed.filter((item) => item && typeof item === "object" && item.id)
@@ -57,10 +56,10 @@ export function CartProvider({ children }) {
     }
   });
 
-  // Dedicated Request Cart for Out-of-Stock / Bespoke Made-to-Order Pieces
+  // Dedicated Request Cart for Out-of-Stock Next Harvest Bookings
   const [requestCart, setRequestCart] = useState(() => {
     try {
-      const saved = localStorage.getItem("aura_request_cart");
+      const saved = localStorage.getItem("bf_request_cart");
       return saved ? sanitizeStoredCartItems(JSON.parse(saved)) : [];
     } catch {
       return [];
@@ -88,15 +87,15 @@ export function CartProvider({ children }) {
 
   // Persist to localStorage
   useEffect(() => {
-    localStorage.setItem("aura_cart", JSON.stringify(cart));
+    localStorage.setItem("bf_cart", JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem("aura_wishlist", JSON.stringify(wishlist));
+    localStorage.setItem("bf_wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem("aura_request_cart", JSON.stringify(requestCart));
+    localStorage.setItem("bf_request_cart", JSON.stringify(requestCart));
   }, [requestCart]);
 
   // Show Toast Helper
@@ -112,7 +111,7 @@ export function CartProvider({ children }) {
     const safeQty = sanitizeCartQuantity(quantity);
     const safePrice = sanitizePrice(product.price);
     const selectedMetal = sanitizeText(metal || product.metals?.[0] || "", 80);
-    const selectedSize = sanitizeText(size || (product.sizes ? product.sizes[0] : "One Size"), 60);
+    const selectedSize = sanitizeText(size || (product.sizes ? product.sizes[0] : "1 kg"), 60);
     const cartItemId = `${product.id}-${selectedMetal}-${selectedSize}`;
 
     setCart((prev) => {
@@ -178,7 +177,7 @@ export function CartProvider({ children }) {
     const safeQty = sanitizeCartQuantity(quantity);
     const safePrice = sanitizePrice(product.price);
     const selectedMetal = sanitizeText(metal || product.metals?.[0] || "", 80);
-    const selectedSize = sanitizeText(size || (product.sizes ? product.sizes[0] : "One Size"), 60);
+    const selectedSize = sanitizeText(size || (product.sizes ? product.sizes[0] : "1 kg"), 60);
     const requestItemId = `req-${product.id}-${selectedMetal}-${selectedSize}`;
     const halfPrice = Math.round(safePrice / 2);
 

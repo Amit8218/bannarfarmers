@@ -65,7 +65,7 @@ try {
   await check("Public GET /api/products returns seeded catalog", async () => {
     const res = await apiCall("/api/products");
     assert.equal(res.status, 200);
-    assert.ok(Array.isArray(res.json.products) && res.json.products.length >= 12);
+    assert.ok(Array.isArray(res.json.products) && res.json.products.length >= 8);
   });
 
   // 3. Unauthenticated admin blocking
@@ -224,8 +224,8 @@ try {
       method: "POST",
       cookie: adminCookie,
       body: {
-        name: "<script>alert(1)</script>Royal Solitaire",
-        category: "rings",
+        name: "<script>alert(1)</script>Fresh Tomatoes",
+        category: "vegetables",
         price: 5000,
         stockQuantity: 2,
         availabilityMode: "auto",
@@ -377,19 +377,19 @@ try {
     await apiCall(`/api/products/${createdProductId}`, {
       method: "PATCH",
       cookie: adminCookie,
-      body: { stockQuantity: 5, availabilityMode: "auto", price: 1500 },
+      body: { stockQuantity: 5, availabilityMode: "auto", price: 300 },
     });
     const guestOrder = await apiCall("/api/orders", {
       method: "POST",
       body: {
         items: [{ id: createdProductId, quantity: 1 }],
         paymentMethod: "cod",
-        customer: { name: "Guest Patron", email: "", phone: "9811111111", shippingAddress: "Pune 411001" },
+        customer: { name: "Guest Customer", email: "", phone: "9811111111", shippingAddress: "Pune 411001" },
       },
     });
     assert.equal(guestOrder.status, 201);
-    assert.equal(guestOrder.json.order.shippingFee, 199);
-    assert.equal(guestOrder.json.order.total, 1699);
+    assert.equal(guestOrder.json.order.shippingFee, 49);
+    assert.equal(guestOrder.json.order.total, 349);
   });
 
   await check("QA: Demo customer login returns customer role only, plus addresses CRUD & newsletter", async () => {
@@ -619,8 +619,8 @@ try {
   await check("Store Settings: enforces 401/403 RBAC, blocks bad URLs, and persists custom brand/logo", async () => {
     const initial = await apiCall("/api/settings");
     assert.equal(initial.status, 200);
-    assert.equal(initial.json.settings.brandName, "GIRL\nwith PEARL");
-    assert.equal(initial.json.settings.logoUrl, "/girl-with-pearl-logo.webp");
+    assert.equal(initial.json.settings.brandName, "BannarFarmers");
+    assert.equal(initial.json.settings.logoUrl, "/bannar-logo.jpg");
 
     const unauth = await apiCall("/api/admin/settings", {
       method: "PATCH",
@@ -674,14 +674,14 @@ try {
       method: "PATCH",
       cookie: adminCookie,
       body: {
-        brandName: "GIRL\nwith PEARL",
-        brandSubtitle: "",
-        logoUrl: "/girl-with-pearl-logo.webp",
+        brandName: "BannarFarmers",
+        brandSubtitle: "FRESH ORGANIC PRODUCE",
+        logoUrl: "/bannar-logo.jpg",
       },
     });
     assert.equal(keepDefaultLogo.status, 200);
-    assert.equal(keepDefaultLogo.json.settings.brandName, "GIRL\nwith PEARL");
-    assert.equal(keepDefaultLogo.json.settings.logoUrl, "/girl-with-pearl-logo.webp");
+    assert.equal(keepDefaultLogo.json.settings.brandName, "BannarFarmers");
+    assert.equal(keepDefaultLogo.json.settings.logoUrl, "/bannar-logo.jpg");
 
     const clearedLogo = await apiCall("/api/admin/settings", {
       method: "PATCH",

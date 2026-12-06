@@ -9,7 +9,7 @@ export default function SearchModal() {
   const [searchTerm, setSearchTerm] = useState("");
   const inputRef = useRef(null);
 
-  const quickPills = ["Solitaire", "Hoops", "Baguette Band", "Herringbone", "Pearl", "Tennis Bracelet"];
+  const quickPills = ["Tomatoes", "Whole Wheat", "Spinach", "Mustard Oil", "Honey", "Basmati Rice"];
 
   useEffect(() => {
     if (isSearchOpen && inputRef.current) {
@@ -49,7 +49,7 @@ export default function SearchModal() {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search necklaces, rings, hoops, vermeil..."
+            placeholder="Search tomatoes, spinach, atta, mustard oil, honey..."
             className="flex-1 bg-transparent text-sm sm:text-base text-noir-900 placeholder:text-stone-400 focus:outline-none font-light"
           />
           {searchTerm && (
@@ -92,7 +92,7 @@ export default function SearchModal() {
           {searchTerm.trim() === "" ? (
             <div className="py-8 text-center">
               <p className="font-serif text-base text-stone-400">
-                Discover pieces by typing jewellery name, metal, or style.
+                Discover fresh organic produce by name or category.
               </p>
             </div>
           ) : results.length === 0 ? (
@@ -124,7 +124,7 @@ export default function SearchModal() {
                         {product.name}
                       </h5>
                       <p className="text-[11px] text-stone-500 font-light">
-                        {product.metals[0]} • ₹{product.price.toLocaleString("en-IN")}
+                        {product.sizes?.[0] ? `${product.sizes[0]} • ` : ""}₹{product.price.toLocaleString("en-IN")}
                       </p>
                     </div>
                   </div>

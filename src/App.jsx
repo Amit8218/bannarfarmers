@@ -46,7 +46,7 @@ function ShopContent() {
 
   // Dynamic category counts synced with live products inventory (with Bestsellers right next to All Collections)
   const dynamicCategories = useMemo(() => {
-    const allCat = CATEGORIES.find((c) => c.id === "all") || { id: "all", label: "All Collections" };
+    const allCat = CATEGORIES.find((c) => c.id === "all") || { id: "all", label: "All Produce" };
     const restCats = CATEGORIES.filter((c) => c.id !== "all");
     const ordered = [
       allCat,
@@ -115,7 +115,7 @@ function ShopContent() {
         <section id="shop-collection" className="pt-4 pb-12 sm:pt-6 sm:pb-16 scroll-mt-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-lg sm:text-2xl text-noir-950 font-light text-center mb-3 sm:mb-5">
-              The {brandName} Collection
+              Fresh {brandName} Harvest
             </h2>
 
             {/* Filter and Sorting Controls */}
@@ -134,7 +134,7 @@ function ShopContent() {
             {filteredProducts.length === 0 ? (
               <div className="py-20 text-center bg-sand-100/50 border border-sand-200">
                 <p className="font-serif text-lg text-stone-700">
-                  No jewellery pieces matched your filter criteria.
+                  No farm produce matched your filter criteria.
                 </p>
                 <button
                   type="button"

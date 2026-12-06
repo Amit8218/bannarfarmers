@@ -1,12 +1,12 @@
-export const ALLOWED_CATEGORIES = ["necklaces", "rings", "earrings", "bracelets"];
+export const ALLOWED_CATEGORIES = ["vegetables", "greens", "grains", "pantry"];
 export const ALLOWED_AVAILABILITY_MODES = ["auto", "force_in_stock", "force_sold_out"];
-export const FREE_SHIPPING_THRESHOLD = 2499;
-export const STANDARD_SHIPPING_FEE = 199;
+export const FREE_SHIPPING_THRESHOLD = 499;
+export const STANDARD_SHIPPING_FEE = 49;
 
 export const PROMO_CODES = {
   WELCOME10: 0.1,
-  INSTA10: 0.1,
-  AURA10: 0.1,
+  FARM10: 0.1,
+  BANNAR10: 0.1,
   VIP20: 0.2,
 };
 
@@ -61,8 +61,8 @@ export function isValidImageUrl(url) {
   if (trimmed.length === 0 || trimmed.length > 7 * 1024 * 1024) return false;
   if (/[\x00-\x1F\x7F]/.test(trimmed)) return false;
 
-  // Allow relative /uploads/... paths from server upload endpoint
-  if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(trimmed) && !trimmed.includes("..")) {
+  // Allow relative /uploads/... or /farm/... paths from server upload/public assets
+  if (/^\/(uploads|farm)\/[a-zA-Z0-9._-]+$/.test(trimmed) && !trimmed.includes("..")) {
     return true;
   }
 

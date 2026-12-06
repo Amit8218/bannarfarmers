@@ -38,10 +38,10 @@ export default function Navbar({ onSelectCategory, activeCategory }) {
   const navLinks = [
     { id: "all", label: "Shop All" },
     { id: "bestsellers", label: "Bestsellers" },
-    { id: "necklaces", label: "Necklaces" },
-    { id: "rings", label: "Rings" },
-    { id: "earrings", label: "Earrings" },
-    { id: "bracelets", label: "Bracelets" },
+    { id: "vegetables", label: "Vegetables" },
+    { id: "greens", label: "Leafy Greens" },
+    { id: "grains", label: "Grains & Atta" },
+    { id: "pantry", label: "Oils & Honey" },
   ];
 
   const handleCategoryClick = (id) => {
@@ -79,10 +79,10 @@ export default function Navbar({ onSelectCategory, activeCategory }) {
                 type="button"
                 onClick={() => setIsRingGuideOpen(true)}
                 className="hidden lg:flex items-center gap-1.5 text-xs text-noir-800 hover:text-gold-600 transition-colors uppercase tracking-widest font-light whitespace-nowrap"
-                title="Ring Size Guide"
+                title="Pack Size & Weight Guide"
               >
                 <HelpCircle className="w-3.5 h-3.5 text-gold-500 shrink-0" />
-                <span>Size Guide</span>
+                <span>Pack Guide</span>
               </button>
             </div>
 
@@ -311,7 +311,7 @@ export default function Navbar({ onSelectCategory, activeCategory }) {
                   className="flex items-center gap-2 text-xs uppercase tracking-widest text-noir-800 hover:text-gold-600 py-1"
                 >
                   <Compass className="w-4 h-4 text-gold-500" />
-                  <span>Ring & Size Guide</span>
+                  <span>Pack & Weight Guide</span>
                 </button>
 
                 <button
