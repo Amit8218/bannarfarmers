@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    open: true,
+    open: process.env.VITE_NO_OPEN !== '1',
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
