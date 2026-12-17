@@ -172,8 +172,8 @@ export function formatInlineBrandText(input, fallback = "") {
 
 export const DEFAULT_STORE_SETTINGS = {
   brandName: "BannarFarmers",
-  brandSubtitle: "FRESH ORGANIC PRODUCE",
-  logoUrl: "/bannar-logo.jpg",
+  brandSubtitle: "",
+  logoUrl: "",
   whatsappNumber: "",
   contactName: "",
 };

@@ -14,7 +14,7 @@ const router = express.Router();
 function isAllowedLogoUrl(url) {
   if (!url) return true;
   const trimmed = typeof url === "string" ? url.trim() : "";
-  if (trimmed === DEFAULT_STORE_SETTINGS.logoUrl) {
+  if (trimmed === DEFAULT_STORE_SETTINGS.logoUrl || trimmed === "/bannar-logo.jpg") {
     return true;
   }
   if (/^\/(uploads|farm)\/[a-zA-Z0-9._-]+$/.test(trimmed)) {

@@ -53,7 +53,7 @@ export function ProductProvider({ children }) {
     return null;
   }, []);
 
-  const SETTINGS_CACHE_KEY = "bf_store_settings_v1";
+  const SETTINGS_CACHE_KEY = "bf_store_settings_v2";
   const [storeSettings, setStoreSettings] = useState(() => {
     try {
       const cached = localStorage.getItem(SETTINGS_CACHE_KEY);

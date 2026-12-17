@@ -260,8 +260,8 @@ function seedInitialData(db) {
 
   // 1b. Ensure store branding settings row exists (and upgrade uncustomized legacy defaults)
   const defaultBrand = "BannarFarmers";
-  const defaultSubtitle = "FRESH ORGANIC PRODUCE";
-  const defaultLogo = "/bannar-logo.jpg";
+  const defaultSubtitle = "";
+  const defaultLogo = "";
   const settingsExists = db.prepare("SELECT id FROM store_settings WHERE id = 1").get();
   if (!settingsExists) {
     db.prepare(
@@ -269,7 +269,7 @@ function seedInitialData(db) {
     ).run(defaultBrand, defaultSubtitle, defaultLogo, now);
   } else {
     db.prepare(
-      "UPDATE store_settings SET brand_name = ?, brand_subtitle = ?, logo_url = ?, updated_at = ? WHERE id = 1 AND ((brand_name = 'AURA' AND brand_subtitle = 'ATELIER' AND logo_url = '') OR (brand_name = 'Girl With Pearl' AND brand_subtitle = '' AND logo_url = '/girl-with-pearl-logo.webp') OR (brand_name = ? AND logo_url = '/girl-with-pearl-logo.webp'))"
+      "UPDATE store_settings SET brand_name = ?, brand_subtitle = ?, logo_url = ?, updated_at = ? WHERE id = 1 AND ((brand_name = 'AURA' AND brand_subtitle = 'ATELIER' AND logo_url = '') OR (brand_name = 'Girl With Pearl' AND brand_subtitle = '' AND logo_url = '/girl-with-pearl-logo.webp') OR (brand_name = ? AND logo_url = '/girl-with-pearl-logo.webp') OR (brand_name = 'BannarFarmers' AND brand_subtitle = 'FRESH ORGANIC PRODUCE' AND logo_url = '/bannar-logo.jpg'))"
     ).run(defaultBrand, defaultSubtitle, defaultLogo, now, "GIRL\nwith PEARL");
   }
 

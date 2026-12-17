@@ -620,7 +620,7 @@ try {
     const initial = await apiCall("/api/settings");
     assert.equal(initial.status, 200);
     assert.equal(initial.json.settings.brandName, "BannarFarmers");
-    assert.equal(initial.json.settings.logoUrl, "/bannar-logo.jpg");
+    assert.equal(initial.json.settings.logoUrl, "");
 
     const unauth = await apiCall("/api/admin/settings", {
       method: "PATCH",

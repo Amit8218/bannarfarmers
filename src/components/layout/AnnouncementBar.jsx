@@ -41,9 +41,16 @@ export default function AnnouncementBar() {
   return (
     <aside aria-label="Announcements" className="bg-noir-950 text-sand-100 text-[11px] sm:text-xs py-2 px-4 transition-all border-b border-white/5">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="hidden md:flex items-center gap-2 text-gold-300 font-serif italic tracking-wider shrink-0">
-          <span>{fullBrand}</span>
-          <span className="text-white/30">•</span>
+        <div className="hidden md:flex items-center gap-2 font-sans font-bold tracking-tight shrink-0">
+          {/^\s*bannar\s*farmers/i.test(fullBrand) ? (
+            <span>
+              <span className="text-[#86EFAC]">Bannar</span>
+              <span className="text-[#FACC15]">Farmers</span>
+            </span>
+          ) : (
+            <span className="text-gold-300 font-serif italic">{fullBrand}</span>
+          )}
+          <span className="text-white/30 font-normal">•</span>
           <span className="text-[10px] tracking-widest uppercase font-sans font-light text-sand-300">
             Fresh Organic Produce
           </span>
